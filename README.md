@@ -1,5 +1,6 @@
 # WINTER Bday Desktop (離線整合版｜Mac & Windows PC 通用)
 GitHub Repository：https://github.com/u11150003-arch/winter-bday-desktop-offline
+
 GitHub Pages 網址（建置完成後約 1～2 分鐘可開啟）：https://u11150003-arch.github.io/winter-bday-desktop-offline/
 將原本分散於多個外部網站的內容整合為單一可離線使用的專案，同時支援 **無網路舊版 iMac (Safari)** 與 **一般 Windows PC**：
 
