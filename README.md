@@ -1,15 +1,25 @@
-# WINTER Bday Desktop (離線整合版)
+# WINTER Bday Desktop (離線整合版｜Mac & Windows PC 通用)
 
-將原本分散於多個外部網站的內容整合為單一離線可用專案，並針對舊版 iMac Safari 進行相容性修正：
+將原本分散於多個外部網站的內容整合為單一可離線使用的專案，同時支援 **無網路舊版 iMac (Safari)** 與 **一般 Windows PC**：
 
-- **主桌面**：`index.html`（已本地化 `98.css`、字型與所有圖示，所有連結皆指向站內相對路徑，點擊後維持原本開新視窗／內嵌視窗設定）
-- **WINTER WILDWEST**：`apps/wildwest/index.html`（左／中／右三支影片已替換為本地 `.mp4` 檔案）
-- **WINTER PLAYLIST**：`apps/playlist/index.html`（移除 `importmap` / ES Module、改用舊版 Safari 相容的本地 `three.min.js`、修補 `createConicGradient` 與可選鏈 `?.` 語法，並打包全部 16 首 `.mp3` 與封面圖）
-- **生咖網站**：`apps/cafe/index.html`（打包 `music.mp3` 並移除外部字型阻擋）
-- **WINTER Photobooth 拍貼**：`apps/photobooth/index.html`（所有素材轉為 `.png` 以相容舊版 Safari < 14）
+- **主桌面**：`index.html`（`Pixelated MS Sans Serif` + `Arial` + 系統預設無襯線字體；維持原本開新視窗／內嵌視窗設定）
+- **WINTER WILDWEST**：`apps/wildwest/index.html`（左／中／右三支影片已替換為本地 `.mp4`）
+- **WINTER PLAYLIST**：`apps/playlist/index.html`（修正舊版 Safari 無法播放問題，打包全部 16 首 `.mp3`、封面圖與離線 `Orbitron`、`Syne`、`Chocolate Classical Sans` 字型）
+- **生咖網站**：`apps/cafe/index.html`（打包 `music.mp3`）
+- **WINTER Photobooth 拍貼**：`apps/photobooth/index.html`（全部素材轉 `.png` 相容舊版 Safari，套用 `Pixelated MS Sans Serif` + `Arial` + 系統預設無襯線字體，並支援線上／離線雙模式 QR Code 下載）
 
-## 在無網路的舊版 iMac 上使用方式
+## 離線使用方式
 
-1. 在 GitHub 頁面按 **Code → Download ZIP** 下載並解壓縮到 iMac。
-2. **推薦方式（拍貼相機與 3D 貼圖最穩定）**：雙擊 `start_offline_mac.command`（若 macOS 提示權限，請右鍵 → 打開，或在終端機執行 `chmod +x start_offline_mac.command`）。它會自動啟動本機伺服器並以 Safari 開啟。
-3. **直接開啟方式**：也可直接雙擊 `index.html` 以 Safari 開啟瀏覽。
+先在有網路處點擊 GitHub 頁面 **Code → Download ZIP** 下載並解壓縮到電腦。
+
+### Mac（含舊版 iMac）
+- 雙擊 **`start_offline_mac.command`**（首次若出現安全性警告，請右鍵 → **打開**）。
+- 會自動在本機啟動 `offline_server.py` 並用 Safari 開啟 `http://127.0.0.1:8787/`（完全不需外網）。
+
+### Windows PC
+- 雙擊 **`start_offline_windows.bat`**。
+- 會自動在本機啟動 `offline_server.py` 並用預設瀏覽器開啟 `http://127.0.0.1:8787/`（若電腦未安裝 Python 則會自動改開 `index.html`）。
+
+## 拍貼 QR Code 下載說明
+- **線上（GitHub Pages）**：自動使用暫存圖床產生 QR Code，手機直接掃描即可下載。
+- **無網路現場（透過啟動腳本執行）**：電腦本身就是本機伺服器，拍完照仍會產生 QR Code 並將照片存入 `saved_photos/`；只要電腦與訪客手機連上同一台無外網 Wi-Fi 分享器（或電腦熱點），手機掃描 QR Code 即可免外網下載照片。

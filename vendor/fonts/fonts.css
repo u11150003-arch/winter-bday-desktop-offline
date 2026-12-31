@@ -1,13 +1,34 @@
 @font-face {
-  font-family: 'Cossette Titre';
-  src: url('./CossetteTitre-Regular.woff') format('woff');
-  font-weight: 400;
+  font-family: 'Orbitron';
+  src: url('./Orbitron-600.woff') format('woff');
+  font-weight: 600;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'Cossette Titre';
-  src: url('./CossetteTitre-Bold.woff') format('woff');
+  font-family: 'Orbitron';
+  src: url('./Orbitron-800.woff') format('woff');
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Orbitron';
+  src: url('./Orbitron-900.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Syne';
+  src: url('./Syne-500.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Syne';
+  src: url('./Syne-700.woff') format('woff');
   font-weight: 700;
   font-style: normal;
 }
@@ -22,6 +43,20 @@
 @font-face {
   font-family: 'Chocolate Classical Sans';
   src: url('./ChocolateClassicalSans-Regular.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Pixelated MS Sans Serif';
+  src: url('../98css/ms_sans_serif.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Pixelated MS Sans Serif';
+  src: url('../98css/ms_sans_serif_bold.woff') format('woff');
   font-weight: 700;
   font-style: normal;
 }
