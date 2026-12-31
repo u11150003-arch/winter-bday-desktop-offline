@@ -19,23 +19,23 @@ function Get-LanIp {
 }
 
 $MimeTypes = @{
-    ".html" = "text/html; charset=utf-8"
-    ".htm"  = "text/html; charset=utf-8"
-    ".css"  = "text/css; charset=utf-8"
-    ".js"   = "application/javascript; charset=utf-8"
-    ".json" = "application/json; charset=utf-8"
-    ".png"  = "image/png"
-    ".jpg"  = "image/jpeg"
-    ".jpeg" = "image/jpeg"
-    ".gif"  = "image/gif"
-    ".svg"  = "image/svg+xml"
-    ".webp" = "image/webp"
-    ".ico"  = "image/x-icon"
-    ".woff" = "font/woff"
-    ".woff2"= "font/woff2"
-    ".ttf"  = "font/ttf"
-    ".mp3"  = "audio/mpeg"
-    ".mp4"  = "video/mp4"
+    ".html"  = "text/html; charset=utf-8"
+    ".htm"   = "text/html; charset=utf-8"
+    ".css"   = "text/css; charset=utf-8"
+    ".js"    = "application/javascript; charset=utf-8"
+    ".json"  = "application/json; charset=utf-8"
+    ".png"   = "image/png"
+    ".jpg"   = "image/jpeg"
+    ".jpeg"  = "image/jpeg"
+    ".gif"   = "image/gif"
+    ".svg"   = "image/svg+xml"
+    ".webp"  = "image/webp"
+    ".ico"   = "image/x-icon"
+    ".woff"  = "font/woff"
+    ".woff2" = "font/woff2"
+    ".ttf"   = "font/ttf"
+    ".mp3"   = "audio/mpeg"
+    ".mp4"   = "video/mp4"
 }
 
 $listener = New-Object System.Net.HttpListener
@@ -61,6 +61,7 @@ Write-Host "=========================================="
 Start-Process "http://127.0.0.1:$Port/"
 
 while ($listener.IsListening) {
+    $ctx = $null
     try {
         $ctx = $listener.GetContext()
         $req = $ctx.Request
@@ -97,6 +98,7 @@ while ($listener.IsListening) {
                 $res.ContentLength64 = $buf.Length
                 $res.OutputStream.Write($buf, 0, $buf.Length)
                 $res.Close()
+                Write-Host "POST 200 /.netlify/functions/photo -> $photoId"
                 continue
             }
             if ($req.HttpMethod -eq "GET") {
@@ -108,7 +110,7 @@ while ($listener.IsListening) {
                     continue
                 }
                 $imgPath = Join-Path $PhotoDir "$photoId.jpg"
-                if (-not (Test-Path $imgPath)) {
+                if (-not (Test-Path -LiteralPath $imgPath)) {
                     $res.StatusCode = 404
                     $res.Close()
                     continue
@@ -123,7 +125,7 @@ while ($listener.IsListening) {
                     $res.Close()
                     continue
                 }
-                $html = "<!doctype html><html lang=`"zh-Hant`"><head><meta charset=`"utf-8`"><meta name=`"viewport`" content=`"width=device-width,initial-scale=1`"><title>Happy Winter Day Photo</title><style>body{margin:0;padding:20px;background:#1a1917;color:#f5f0e6;font-family:sans-serif;text-align:center}img{max-width:100%;height:auto;border-radius:8px}a.btn{display:inline-block;margin-top:12px;padding:12px 24px;background:#c84b31;color:#fff;text-decoration:none;border-radius:999px;font-weight:700}</style></head><body><div>長按下方照片即可儲存，或點擊按鈕下載</div><br><img src=`"/.netlify/functions/photo?id=$photoId&dl=1`"><div><a class=`"btn`" href=`"/.netlify/functions/photo?id=$photoId&dl=1`" download=`"happy-winter-day-$photoId.jpg`">下載照片</a></div></body></html>"
+                $html = "<!doctype html><html lang=`"zh-Hant`"><head><meta charset=`"utf-8`"><meta name=`"viewport`" content=`"width=device-width,initial-scale=1`"><title>Happy Winter Day Photo</title><style>body{margin:0;padding:20px;background:#1a1917;color:#f5f0e6;font-family:sans-serif;text-align:center}img{max-width:100%;height:auto;border-radius:8px}a.btn{display:inline-block;margin-top:12px;padding:12px 24px;background:#c84b31;color:#fff;text-decoration:none;border-radius:999px;font-weight:700}</style></head><body><div>Long-press image to save or tap Download</div><br><img src=`"/.netlify/functions/photo?id=$photoId&dl=1`"><div><a class=`"btn`" href=`"/.netlify/functions/photo?id=$photoId&dl=1`" download=`"happy-winter-day-$photoId.jpg`">Download Photo</a></div></body></html>"
                 $buf = [System.Text.Encoding]::UTF8.GetBytes($html)
                 $res.StatusCode = 200
                 $res.ContentType = "text/html; charset=utf-8"
@@ -142,23 +144,63 @@ while ($listener.IsListening) {
             $res.Close()
             continue
         }
-        if (Test-Path $fullPath -PathType Container) {
+        if (Test-Path -LiteralPath $fullPath -PathType Container) {
             $fullPath = Join-Path $fullPath "index.html"
         }
-        if (-not (Test-Path $fullPath -PathType Leaf)) {
+        if (-not (Test-Path -LiteralPath $fullPath -PathType Leaf)) {
             $res.StatusCode = 404
             $res.Close()
+            Write-Host "GET 404 /$rel"
             continue
         }
 
         $ext = [System.IO.Path]::GetExtension($fullPath).ToLowerInvariant()
         $res.ContentType = if ($MimeTypes.ContainsKey($ext)) { $MimeTypes[$ext] } else { "application/octet-stream" }
-        $fileBytes = [System.IO.File]::ReadAllBytes($fullPath)
-        $res.StatusCode = 200
-        $res.ContentLength64 = $fileBytes.Length
-        $res.OutputStream.Write($fileBytes, 0, $fileBytes.Length)
+        $res.AddHeader("Accept-Ranges", "bytes")
+
+        $fi = New-Object System.IO.FileInfo($fullPath)
+        $totalLen = $fi.Length
+        $start = 0L
+        $end = $totalLen - 1L
+        $rangeHeader = $req.Headers["Range"]
+
+        if ($rangeHeader -and $rangeHeader -match "bytes=(\d*)-(\d*)") {
+            if ($Matches[1] -ne "") { $start = [long]$Matches[1] }
+            if ($Matches[2] -ne "") { $end = [long]$Matches[2] }
+            if ($end -ge $totalLen) { $end = $totalLen - 1L }
+            if ($start -gt $end -or $start -lt 0) {
+                $res.StatusCode = 416
+                $res.Close()
+                continue
+            }
+            $res.StatusCode = 206
+            $res.AddHeader("Content-Range", "bytes $start-$end/$totalLen")
+        } else {
+            $res.StatusCode = 200
+        }
+
+        $len = $end - $start + 1L
+        $res.ContentLength64 = $len
+
+        $fs = [System.IO.File]::OpenRead($fullPath)
+        try {
+            if ($start -gt 0) { $fs.Seek($start, [System.IO.SeekOrigin]::Begin) | Out-Null }
+            $buffer = New-Object byte[] 65536
+            $remaining = $len
+            while ($remaining -gt 0) {
+                $toRead = [int][Math]::Min($buffer.Length, $remaining)
+                $read = $fs.Read($buffer, 0, $toRead)
+                if ($read -le 0) { break }
+                $res.OutputStream.Write($buffer, 0, $read)
+                $remaining -= $read
+            }
+        } finally {
+            $fs.Close()
+        }
         $res.Close()
     } catch {
-        try { $res.Close() } catch {}
+        if ($ctx -ne $null) {
+            try { $ctx.Response.Abort() } catch {}
+        }
     }
 }
