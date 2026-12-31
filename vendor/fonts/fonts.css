@@ -1,0 +1,27 @@
+@font-face {
+  font-family: 'Cossette Titre';
+  src: url('./CossetteTitre-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Cossette Titre';
+  src: url('./CossetteTitre-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Chocolate Classical Sans';
+  src: url('./ChocolateClassicalSans-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Chocolate Classical Sans';
+  src: url('./ChocolateClassicalSans-Regular.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+}

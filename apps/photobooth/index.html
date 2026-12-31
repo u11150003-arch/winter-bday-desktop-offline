@@ -12,6 +12,7 @@
 <meta name="description" content="2027.01.01–01.03 來跟炡合照吧" />
 <meta property="og:title" content="Winter Photo Booth｜Happy Winter Day" />
 <meta property="og:description" content="2027.01.01–01.03 來跟炡合照吧" />
+<link rel="stylesheet" href="../../vendor/fonts/fonts.css">
 <style>
   :root{
     --grey:#c0c0c0; --grey-d:#7b7b7b; --grey-dd:#404040;
@@ -24,7 +25,7 @@
   html,body{height:100%; height:100dvh; overflow:hidden}
   body{
     margin:0; color:var(--ink); height:100dvh; overflow:hidden; display:flex;
-    font-family:"Noto Sans TC", system-ui, -apple-system, "PingFang TC", sans-serif;
+    font-family:"Cossette Titre", "Chocolate Classical Sans", system-ui, -apple-system, "PingFang TC", sans-serif;
     background-color:#0d2138;
     background-image:
       radial-gradient(ellipse 55% 40% at 12% 8%, rgba(70,130,220,.5), transparent 65%),
@@ -35,8 +36,8 @@
   }
   button{font-family:inherit; cursor:pointer}
   button:focus-visible, label:focus-visible{outline:2px dotted var(--navy); outline-offset:-5px}
-  .slab{font-family:"Rokkitt","Noto Sans TC",serif}
-  .hand{font-family:"Caveat","Noto Sans TC",cursive}
+  .slab{font-family:"Cossette Titre","Chocolate Classical Sans",serif}
+  .hand{font-family:"Cossette Titre","Chocolate Classical Sans",cursive}
 
   /* ---------- XP window ---------- */
   .window{
@@ -52,7 +53,7 @@
   }
   .titlebar .t-icon{font-size:17px; line-height:1}
   .titlebar .t-name{
-    font-family:"Rokkitt",serif; font-weight:800; letter-spacing:.18em;
+    font-family:"Cossette Titre","Chocolate Classical Sans",serif; font-weight:800; letter-spacing:.18em;
     font-size:clamp(14px,2.4vw,19px); text-shadow:1px 1px 0 rgba(0,0,0,.45);
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
@@ -94,7 +95,7 @@
   }
   .start-btn{
     background:var(--grey); box-shadow:var(--bevel-out); border:none;
-    font-family:"Rokkitt",serif; font-weight:800; letter-spacing:.14em; font-size:15px;
+    font-family:"Cossette Titre","Chocolate Classical Sans",serif; font-weight:800; letter-spacing:.14em; font-size:15px;
     padding:7px 18px 7px 12px; display:inline-flex; gap:8px; align-items:center; color:var(--navy);
   }
   .start-btn .sq{display:inline-grid; grid-template-columns:1fr 1fr; gap:2px; width:16px; height:16px}
@@ -146,7 +147,7 @@
   /* ---------- home ---------- */
   .home-head{text-align:center}
   .home-head h1{
-    font-family:"Rokkitt",serif; font-weight:800; text-transform:uppercase;
+    font-family:"Cossette Titre","Chocolate Classical Sans",serif; font-weight:800; text-transform:uppercase;
     letter-spacing:.1em; font-size:clamp(24px,4.6dvh,40px); color:var(--navy);
   }
   .home-head h1 .star{color:var(--red); font-size:.62em; vertical-align:.35em}
@@ -176,7 +177,7 @@
   /* cover Winter: one dimension only (height here, or width via the
      inline style for group A) — the other follows the source ratio */
   .polaroid .ph img{position:absolute; bottom:0; left:50%; transform:translateX(-50%); height:104%; display:block}
-  .cp-hand{font-family:"Caveat",cursive; font-weight:700; line-height:1.05; font-size:11cqw; white-space:nowrap}
+  .cp-hand{font-family:"Cossette Titre","Chocolate Classical Sans",cursive; font-weight:700; line-height:1.05; font-size:11cqw; white-space:nowrap}
   .cp-date{font-size:4.4cqw; letter-spacing:.14em; font-weight:700; opacity:.92; white-space:nowrap}
   .cp-grid{
     flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(2,1fr); gap:1.4%;
@@ -221,7 +222,7 @@
   }
   .theme-line{display:flex; gap:16px; justify-content:center; align-items:center; margin-top:10px; flex-wrap:wrap}
   .theme-name{font-size:17px; font-weight:900; letter-spacing:.06em}
-  .theme-name small{font-family:"Rokkitt",serif; font-size:14px; color:#7a6f60; letter-spacing:.14em; margin-left:8px; text-transform:uppercase}
+  .theme-name small{font-family:"Cossette Titre","Chocolate Classical Sans",serif; font-size:14px; color:#7a6f60; letter-spacing:.14em; margin-left:8px; text-transform:uppercase}
   .dots{display:flex; gap:8px}
   .dots button{width:22px; height:22px; border:2px solid #141414; padding:0; transition:transform .25s ease}
   .home-controls{margin-top:11px; display:flex; gap:16px; justify-content:center; align-items:center; flex-wrap:wrap}
@@ -239,19 +240,19 @@
 
   /* ---------- shoot ---------- */
   .shoot-title{text-align:center; font-size:clamp(21px,4dvh,32px); font-weight:900; letter-spacing:.08em; color:var(--navy); line-height:1.15}
-  .shot-counter{text-align:center; font-family:"Rokkitt",serif; font-weight:800;
+  .shot-counter{text-align:center; font-family:"Cossette Titre","Chocolate Classical Sans",serif; font-weight:800;
     font-size:clamp(17px,2.8dvh,24px); letter-spacing:.3em; color:var(--navy); margin-top:2px; line-height:1.2}
   .red-start{
     position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:7;
     width:clamp(118px,22vw,152px); height:clamp(118px,22vw,152px); border-radius:50%;
     border:5px solid #fff; background:radial-gradient(circle at 35% 30%,#e0483f,var(--red) 62%,#9c1a20);
-    color:#fff; font-family:"Noto Sans TC",sans-serif; font-weight:900; letter-spacing:.1em;
+    color:#fff; font-family:"Cossette Titre","Chocolate Classical Sans",sans-serif; font-weight:900; letter-spacing:.1em;
     font-size:clamp(21px,3.6vw,28px); line-height:1.15;
     box-shadow:0 10px 0 rgba(0,0,0,.35), 0 0 0 0 rgba(193,39,45,.55);
     animation:redPulse 1.6s ease-out infinite;
     transition:transform .15s ease, opacity .25s ease;
   }
-  .red-start small{display:block; font-family:"Noto Sans TC",sans-serif; font-size:15px; letter-spacing:.3em; margin-top:2px}
+  .red-start small{display:block; font-family:"Cossette Titre","Chocolate Classical Sans",sans-serif; font-size:15px; letter-spacing:.3em; margin-top:2px}
   .red-start:active{transform:translate(-50%,-50%) scale(.93)}
   .red-start.hide{opacity:0; pointer-events:none; transform:translate(-50%,-50%) scale(.8)}
   @keyframes redPulse{
@@ -284,7 +285,7 @@
   .stage .winter-slot{z-index:3}
   .rec{
     position:absolute; left:3%; top:3.5%; z-index:4; display:flex; align-items:center; gap:8px;
-    color:#fff; font-family:"Rokkitt",serif; font-weight:800; letter-spacing:.22em; font-size:15px;
+    color:#fff; font-family:"Cossette Titre","Chocolate Classical Sans",serif; font-weight:800; letter-spacing:.22em; font-size:15px;
     text-shadow:1px 1px 0 rgba(0,0,0,.6);
   }
   .rec i{width:13px; height:13px; border-radius:50%; background:var(--red); display:block; animation:blink 1.1s steps(2) infinite}
@@ -297,7 +298,7 @@
   .countdown{position:absolute; inset:0; z-index:5; display:none; align-items:center; justify-content:center; pointer-events:none}
   .countdown.on{display:flex}
   .countdown span{
-    font-family:"Rokkitt",serif; font-weight:800; font-size:clamp(110px,26vw,210px);
+    font-family:"Cossette Titre","Chocolate Classical Sans",serif; font-weight:800; font-size:clamp(110px,26vw,210px);
     color:#fff; line-height:1; text-shadow:7px 7px 0 var(--navy);
   }
   .countdown span.tick{animation:tick .95s ease}
@@ -341,7 +342,7 @@
   #screen-final .final-actions{opacity:0; transform:translateY(14px); pointer-events:none;
     transition:opacity .5s ease .35s, transform .5s cubic-bezier(.22,1,.36,1) .35s}
   #screen-final.revealed .final-actions{opacity:1; transform:none; pointer-events:auto}
-  .developing{text-align:center; font-family:"Caveat",cursive; font-size:26px; font-weight:700;
+  .developing{text-align:center; font-family:"Cossette Titre","Chocolate Classical Sans",cursive; font-size:26px; font-weight:700;
     color:var(--red); margin:4px 0 0; line-height:1.15; min-height:30px}
   .print-progress{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5;
     width:min(400px,86%); display:none; background:rgba(247,245,239,.96);
@@ -1362,16 +1363,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ctx.textBaseline="middle";
     var titleX=coverW/2, titleY=688, dateY=752;
     var titleSize=76;
-    ctx.font="700 "+titleSize+"px Caveat, cursive";
+    ctx.font="700 "+titleSize+"px 'Cossette Titre', 'Chocolate Classical Sans', sans-serif";
     var titleW=ctx.measureText("Happy Winter Day").width;
     var titleMaxW=coverW-64;
     if(titleW>titleMaxW){
       titleSize=Math.floor(titleSize*titleMaxW/titleW);
-      ctx.font="700 "+titleSize+"px Caveat, cursive";
+      ctx.font="700 "+titleSize+"px 'Cossette Titre', 'Chocolate Classical Sans', sans-serif";
       titleW=ctx.measureText("Happy Winter Day").width;
     }
     ctx.fillText("Happy Winter Day",titleX,titleY);
-    ctx.font="700 30px 'Noto Sans TC', sans-serif";
+    ctx.font="700 30px 'Cossette Titre', 'Chocolate Classical Sans', sans-serif";
     try{ ctx.letterSpacing="9px"; }catch(e){}
     ctx.fillText("2027.01.01–01.03",titleX,dateY);
     try{ ctx.letterSpacing="0px"; }catch(e){}
@@ -1416,7 +1417,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ctx.strokeRect(x+2,y+2,cw-4,ch-4);
       if(i===n-1){
         ctx.save(); ctx.textAlign="right"; ctx.textBaseline="bottom";
-        ctx.font="700 26px 'Noto Sans TC', sans-serif";
+        ctx.font="700 26px 'Cossette Titre', 'Chocolate Classical Sans', sans-serif";
         // B/C pure's last cell is pale sand, so its stamp goes dark;
         // every other cell keeps the white stamp
         var stampDark=state.mode==="pure"&&state.group!=="A";
@@ -1523,13 +1524,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var ctl=new AbortController(); opts.signal=ctl.signal;
         setTimeout(function(){ ctl.abort(); },20000);
       }
+      var showQrUrl=function(url){
+        if(token!==state.seq) return;
+        if(typeof url!=="string"||!/^https?:\/\//.test(url)) return;
+        drawQR(url);
+        $("qrBox").classList.add("on");
+      };
+      var fallbackOnlineUpload=function(){
+        if(window.location.protocol==="file:") return Promise.reject(new Error("file protocol"));
+        var fd=new FormData();
+        fd.append("file",blob,"happy-winter-day.jpg");
+        var fopts={method:"POST",body:fd};
+        if(window.AbortController){
+          var ctl2=new AbortController(); fopts.signal=ctl2.signal;
+          setTimeout(function(){ ctl2.abort(); },20000);
+        }
+        return fetch("https://tmpfiles.org/api/v1/upload",fopts)
+          .then(function(r){ if(!r.ok) throw new Error("tmpfiles "+r.status); return r.json(); })
+          .then(function(j){
+            var raw=j&&j.data&&j.data.url;
+            if(typeof raw!=="string") throw new Error("bad tmpfiles url");
+            return raw.replace(/^http:\/\//,"https://").replace("tmpfiles.org/","tmpfiles.org/dl/");
+          });
+      };
       fetch("/.netlify/functions/photo",opts)
         .then(function(res){ if(!res.ok) throw new Error("upload "+res.status); return res.json(); })
         .then(function(data){
-          if(token!==state.seq) return; // guest already moved on
-          if(!data||typeof data.url!=="string"||!/^https?:\/\//.test(data.url)) return;
-          drawQR(data.url);
-          $("qrBox").classList.add("on");
+          if(!data||typeof data.url!=="string") throw new Error("bad reply");
+          showQrUrl(data.url);
+        })
+        .catch(function(){
+          return fallbackOnlineUpload().then(showQrUrl);
         })
         .catch(function(){ if(token===state.seq) hideQR(); });
     };
