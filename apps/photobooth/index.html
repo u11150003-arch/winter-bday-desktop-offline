@@ -1200,19 +1200,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     develop();
   }
   /* ---------- start / upload ---------- */
-  function showCameraAlert(){
+  function showCameraAlert(err){
     var a=$("cameraAlert");
     var isFile=(location.protocol==="file:");
+    var reason="";
+    if(err&&err.name){
+      if(err.name==="NotFoundError"||err.name==="DevicesNotFoundError") reason="（偵測不到相機裝置，請確認電腦有接攝影機）";
+      else if(err.name==="NotAllowedError"||err.name==="PermissionDeniedError") reason="（瀏覽器已封鎖相機權限，請點擊網址列左側圖示改為「允許」後再試）";
+      else if(err.name==="NotReadableError"||err.name==="TrackStartError") reason="（相機正被其他程式佔用中）";
+      else reason="（"+err.name+"）";
+    }
     var tip=isFile
       ? "目前以本機檔案（file://）開啟，瀏覽器安全限制會封鎖相機。請改用 start_offline_windows.bat 或 start_offline_mac.command 開啟即可使用相機；或直接上傳照片："
-      : "相機沒有開啟，沒關係——請點擊下方「使用瀏覽器相機」並允許權限，或直接上傳照片，一樣可以跟炡合照。";
+      : "相機沒有開啟"+reason+"——請點擊下方「使用瀏覽器相機」並允許權限，或直接上傳照片，一樣可以跟炡合照。";
     a.innerHTML=tip
-      +'<br><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;">'
+      +'<br><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">'
       +'<button type="button" class="btn primary" id="retryCameraBtn">使用瀏覽器相機</button>'
       +'<label class="btn file-btn" tabindex="0">上傳照片<input type="file" id="uploadPhotos2" accept="image/*" multiple></label>'
+      +'<button type="button" class="btn" id="closeCameraAlertBtn">關閉</button>'
       +'</div>';
     a.classList.add("on");
     $("retryCameraBtn").addEventListener("click",function(){ startFlow(); });
+    $("closeCameraAlertBtn").addEventListener("click",function(){ a.classList.remove("on"); });
     $("uploadPhotos2").addEventListener("change",handleUpload);
   }
   function startPure(){
@@ -1229,6 +1238,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     state.starting=true;
     $("startBtn").textContent="開啟相機中…";
     navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:1088}},audio:false})
+      .catch(function(){ return navigator.mediaDevices.getUserMedia({video:true,audio:false}); })
       .then(function(stream){
         state.starting=false; $("startBtn").textContent="開始合照";
         state.stream=stream;
@@ -1247,9 +1257,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           setTimeout(begin,1200); // never leave the guest waiting on a black stage
         }
       })
-      .catch(function(){
+      .catch(function(err){
         state.starting=false; $("startBtn").textContent="開始合照";
-        showCameraAlert();
+        showCameraAlert(err);
       });
   }
   $("startBtn").addEventListener("click",startFlow);
