@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#7b9cb0" id="themeColorMeta">
+  <title>WINTER WILDWEST</title>
+
+  <!-- 網頁與手機加入主畫面縮圖（白底小狗） -->
+  <link rel="icon" id="dynamicFavicon" type="image/png" href="./Pponyohat.png">
+  <link rel="apple-touch-icon" id="dynamicAppleIcon" href="./Pponyohat.png">
+
+  <meta property="og:title" content="WINTER WILDWEST">
+  <meta property="og:description" content="Visit Winter and Pponyo in the Wild West">
+  <meta property="og:image" content="./Pponyohat.png">
+
+  <link rel="stylesheet" href="../../vendor/98css/98.css">
+  <style>
+    * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    :root {
+      /* 低飽和度淡金色星形游標 */
+      --soft-star-cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><polygon points='12,1.5 15.3,8.8 23.2,9.6 17.2,14.8 19,22.6 12,18.5 5,22.6 6.8,14.8 0.8,9.6 8.7,8.8' fill='%23ecd674' stroke='%238a7131' stroke-width='1.5'/></svg>") 5 5, pointer;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --taskbar-h: calc(38px + var(--safe-bottom));
+      --app-height: 100vh;
+    }
+
+    html, body {
+      margin: 0; 
+      padding: 0;
+      width: 100%; 
+      height: 100%;
+      height: var(--app-height);
+      overflow: hidden;
+      position: fixed;
+      inset: 0;
+      background: #7b9cb0;
+      /* 韓文與中英通用經典點陣字體 */
+      font-family: "GulimChe", "DotumChe", "Pixelated MS Sans Serif", "Microsoft Sans Serif", monospace, sans-serif !important;
+      cursor: default;
+      -webkit-transition: background 0.25s ease;
+      transition: background 0.25s ease;
+    }
+
+    body.in-video-call {
+      background: #000000 !important;
+    }
+
+    .barn-chip, .clickable-barn-hover {
+      cursor: var(--soft-star-cursor) !important;
+    }
+
+    button, a, .start-menu li {
+      font-family: "GulimChe", "DotumChe", "Pixelated MS Sans Serif", "Microsoft Sans Serif", monospace, sans-serif !important;
+    }
+
+    /* 頂部管理列 */
+    .top-bar-wrapper {
+      position: absolute;
+      top: max(6px, var(--safe-top));
+      left: max(6px, var(--safe-left));
+      right: max(6px, var(--safe-right));
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      background: transparent;
+      border: none;
+      pointer-events: none;
+    }
+    body.admin-mode .top-bar-wrapper {
+      display: -webkit-flex !important;
+      display: flex !important;
+      background: #c0c0c0;
+      border: 2px outset #fff;
+      padding: 3px;
+      box-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+      pointer-events: auto;
+    }
+
+    .top-actions-viewport {
+      display: -webkit-flex;
+      display: flex; 
+      gap: 4px; 
+      overflow-x: auto; 
+      white-space: nowrap; 
+      pointer-events: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .top-actions-viewport button, .top-actions-viewport span {
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0; 
+      font-size: 11px; 
+      padding: 2px 6px; 
+      cursor: pointer; 
+      height: 25px;
+    }
+
+    .admin-only { display: none !important; }
+    body.admin-mode .admin-only { 
+      display: -webkit-inline-flex !important; 
+      display: inline-flex !important; 
+    }
+
+    /* 主舞台區 */
+    .app-container {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      bottom: var(--taskbar-h);
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .ranch-header {
+      position: absolute;
+      top: calc(38px + var(--safe-top)); 
+      left: 0; right: 0;
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .ranch-header h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 3px;
+      color: #fff3b0;
+      text-shadow: 2px 2px 0px #4d2e18, 0 0 10px rgba(0,0,0,0.5);
+      font-family: "Courier New", monospace, sans-serif;
+    }
+    @media (max-width: 768px) {
+      .ranch-header h2 {
+        font-size: 27px !important;
+        letter-spacing: 3.5px;
+        text-shadow: 2.5px 2.5px 0px #4d2e18, 0 0 12px rgba(0,0,0,0.6);
+      }
+    }
+    .ranch-header p {
+      margin: 3px 0 0;
+      font-size: 11px;
+      color: #ffe3a8;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 0px #000;
+    }
+
+    /* 地板提示文字 */
+    .floor-prompt-text {
+      position: absolute;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      transform: translateX(-50%);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      font-family: "Pixelated MS Sans Serif", "MS Sans Serif", "Microsoft Sans Serif", monospace !important;
+      font-weight: bold;
+      font-size: 15px;
+      line-height: 1.35;
+      letter-spacing: 1.5px;
+      color: #ffe066 !important;
+      text-shadow: 2px 1px 0px #3a1e0b, -1px -1px 0px #3a1e0b, 1px -1px 0px #3a1e0b, -1px 1px 0px #3a1e0b;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 15;
+      -webkit-animation: retroBlink 1.4s infinite ease-in-out;
+      animation: retroBlink 1.4s infinite ease-in-out;
+    }
+    @media (max-width: 768px) {
+      .floor-prompt-text {
+        font-size: 13px;
+        letter-spacing: 1px;
+        gap: 3px;
+      }
+    }
+    @-webkit-keyframes retroBlink {
+      0%, 100% { opacity: 1; -webkit-transform: translateX(-50%) scale(1); transform: translateX(-50%) scale(1); }
+      50% { opacity: 0.35; -webkit-transform: translateX(-50%) scale(0.98); transform: translateX(-50%) scale(0.98); }
+    }
+    @keyframes retroBlink {
+      0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+      50% { opacity: 0.35; transform: translateX(-50%) scale(0.98); }
+    }
+
+    .ranch-canvas-wrap {
+      -webkit-flex: 1;
+      flex: 1; 
+      width: 100%; 
+      height: 100%;
+      position: relative;
+    }
+    #ranchCanvas {
+      width: 100%; height: 100%; display: block;
+    }
+
+    /* 視訊分割容器：方案 A 滿版自適應（iMac 寬螢幕左右並排，手機上下並排） */
+    .video-chat-container {
+      position: absolute;
+      top: max(6px, var(--safe-top));
+      left: max(6px, var(--safe-left)); 
+      right: max(6px, var(--safe-right));
+      bottom: 42px;
+      background: #000000 !important;
+      z-index: 25;
+      padding: 6px;
+      gap: 6px;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      -webkit-transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease;
+    }
+    .video-chat-container.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    @media (max-width: 768px) {
+      .video-chat-container {
+        top: max(4px, var(--safe-top));
+        bottom: 38px;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+
+    /* 視窗框：低飽和咖啡棕色 */
+    .video-win {
+      position: relative;
+      background: #8c705f;
+      border: 2px outset #c7b299;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+    .video-win-header {
+      background: linear-gradient(90deg, #5c4033, #8b6b55);
+      color: #fff4e0;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 6px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+    .video-win-body {
+      position: relative;
+      -webkit-flex: 1;
+      flex: 1; 
+      width: auto; 
+      height: auto;
+      min-width: 0;
+      min-height: 0;
+      background: #000;
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      -webkit-justify-content: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px inset #503d32;
+      margin: 2px;
+    }
+
+    .video-viewport-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-element-wrapper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-transform-origin: center center;
+      transform-origin: center center;
+    }
+    
+    /* 方案 A：滿版自適應影片樣式（由 JS 動態依據容器寬高比精確計算覆蓋尺寸，消除左右或上下黑邊） */
+    .video-element-wrapper iframe {
+      position: absolute !important;
+      top: 50% !important;
+      left: 50% !important;
+      -webkit-transform: translate(-50%, -50%) !important;
+      transform: translate(-50%, -50%) !important;
+      border: none !important;
+      display: none;
+      max-width: none !important;
+      max-height: none !important;
+    }
+    .video-element-wrapper iframe.active-video {
+      display: block !important;
+    }
+    .video-element-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: none;
+    }
+
+    /* 統一大小連線中遮罩：持續 5.4 秒 */
+    .fixed-connecting-shield {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 60;
+      background: #000000;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      color: #ffe9c2;
+      font-size: 13px !important;
+      font-weight: bold;
+      letter-spacing: 2px;
+      pointer-events: auto;
+      -webkit-transition: opacity 0.4s ease;
+      transition: opacity 0.4s ease;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .fixed-connecting-shield.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* 通話結束遮罩（覆蓋所有 YouTube 結尾符號與推薦影片） */
+    .call-ended-shield {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 55;
+      background: #0a0a0a;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      gap: 12px;
+      color: #ffe9c2;
+      opacity: 0;
+      visibility: hidden;
+      -webkit-transition: opacity 0.3s ease;
+      transition: opacity 0.3s ease;
+      cursor: pointer;
+    }
+    .call-ended-shield.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .call-ended-badge {
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      color: #ffb8b8;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 6px;
+    }
+    .call-replay-btn {
+      font-size: 11px;
+      padding: 4px 12px;
+      font-family: inherit;
+      cursor: pointer;
+      background: #c0c0c0;
+      border: 2px outset #fff;
+      font-weight: bold;
+    }
+    .call-replay-btn:active {
+      border: 2px inset #fff;
+    }
+
+    .yt-pointer-guard {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 50;
+      background: transparent;
+      cursor: default;
+    }
+
+    .mirror-cam { 
+      -webkit-transform: scaleX(-1);
+      transform: scaleX(-1); 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      object-position: center 20%;
+    }
+    .cam-hint {
+      position: absolute; font-size: 11px; color: #aaa; text-align: center; padding: 8px;
+    }
+
+    /* 底部房子按鍵列 */
+    .barn-selector-bar {
+      position: absolute;
+      bottom: 6px; left: 0; right: 0;
+      height: 32px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 10px;
+      overflow-x: auto;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .barn-chip {
+      pointer-events: auto;
+      background: rgba(84, 46, 21, 0.85) !important;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      border: 1.5px solid #d4a373 !important;
+      color: #fff3b0 !important;
+      border-radius: 14px !important;
+      padding: 3px 12px !important;
+      font-size: 11px !important;
+      font-weight: bold;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      -webkit-transition: all 0.2s ease;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-family: "Pixelated MS Sans Serif", "Courier New", monospace, sans-serif !important;
+    }
+    .barn-chip.korean-chip {
+      font-family: "GulimChe", "DotumChe", "Pixelated MS Sans Serif", monospace, sans-serif !important;
+    }
+    .barn-chip:hover {
+      background: #a45d2d !important;
+      color: #fff !important;
+      border-color: #ffe3a8 !important;
+    }
+    .barn-chip.active {
+      background: #6f3b19 !important;
+      border-color: #ffd700 !important;
+      color: #ffff80 !important;
+    }
+    .barn-icon-svg {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: middle;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    /* 彈窗樣式 */
+    .modal-win {
+      display: none; position: fixed; top: 50%; left: 50%;
+      -webkit-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+      width: 350px; max-width: 92vw; max-height: 85vh; overflow-y: auto; z-index: 9999;
+      box-shadow: 3px 3px 14px rgba(0,0,0,0.75);
+      background: #c0c0c0; border: 2px outset #fff;
+    }
+    .slider-row {
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 7px; font-size: 11px;
+    }
+    .slider-row input[type="range"] { width: 130px; }
+    .slider-row input[type="number"], .slider-row input[type="text"] { width: 95px; font-size: 11px; padding: 2px; }
+
+    /* 工作列 */
+    .taskbar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      height: var(--taskbar-h); min-height: 38px;
+      background: #c0c0c0; border-top: 2px solid #fff;
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: flex-start;
+      align-items: flex-start; 
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding-top: 4px;
+      padding-left: max(8px, var(--safe-left));
+      padding-right: max(14px, var(--safe-right));
+      padding-bottom: max(6px, var(--safe-bottom));
+      z-index: 2500;
+    }
+    .taskbar-left { 
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      gap: 4px; 
+      overflow-x: auto; 
+      -webkit-flex: 1;
+      flex: 1; 
+    }
+    .taskbar-right { 
+      font-size: 11px; 
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      padding-left: 8px; 
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0; 
+      height: 26px; 
+    }
+    .taskbar-right a { color: #000; text-decoration: none; font-weight: bold; border-bottom: 1px dotted #555; }
+
+    /* 開始選單 */
+    .start-menu {
+      position: fixed; bottom: var(--taskbar-h); left: max(6px, var(--safe-left));
+      width: 265px; background: #c0c0c0; border: 2px outset #fff;
+      box-shadow: 3px 3px 12px rgba(0,0,0,0.5); display: none; z-index: 3000; padding: 3px;
+    }
+    .start-menu-banner {
+      background: linear-gradient(180deg, #5c4033, #8b6b55);
+      color: #fff; font-weight: bold; padding: 8px 10px; font-size: 13px; margin-bottom: 4px;
+      letter-spacing: 1px;
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      gap: 8px;
+    }
+    .start-menu-banner img {
+      width: 22px; height: 22px; border-radius: 3px; object-fit: cover;
+    }
+    .start-menu ul { list-style: none; margin: 0; padding: 0; }
+    .start-menu li {
+      padding: 7px 10px; font-size: 12px; 
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      gap: 9px; cursor: pointer;
+    }
+    .start-menu li:hover { background: #5c4033; color: #fff; }
+    .start-menu a { 
+      color: inherit; text-decoration: none; 
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      gap: 9px; width: 100%; 
+    }
+    .menu-custom-icon {
+      width: 19px;
+      height: 19px;
+      object-fit: contain;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body onclick="handleGlobalClick(event)">
+
+  <!-- 頂部管理工具列 -->
+  <div class="top-bar-wrapper" id="topBarWrapper">
+    <div class="top-actions-viewport" id="topActionsViewport">
+      <button onclick="toggleAdmin(event)">🔓 退出管理</button>
+      <button class="admin-only" style="background:#fff2b2; font-weight:bold;" onclick="openAdjustModal()">🔍 調視訊畫面/秒數</button>
+      <button class="admin-only" onclick="openEnvironmentModal()">🏞️ 天空地表/地平線</button>
+      <button class="admin-only" onclick="openCharactersModal()">🐶🐴 角色外觀與尺寸</button>
+      <button class="admin-only" onclick="openCustomPropsModal()">🌵 自訂物件/仙人掌</button>
+      <button class="admin-only" onclick="editCurrentBarnPrompt()">✏️ 編輯當前房子</button>
+      <button class="admin-only" style="background:#000080; color:#fff; font-weight:bold;" onclick="exportRanchState()">💾 永久儲存代碼</button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <div class="ranch-header" id="ranchHeader">
+      <h2>WINTER WILDWEST</h2>
+      <p>KNOCK AND SEE WHO ANSWERS</p>
+    </div>
+
+    <!-- 西部荒野 Canvas 與提示語 -->
+    <div class="ranch-canvas-wrap" id="ranchCanvasWrap">
+      <canvas id="ranchCanvas"></canvas>
+      <div class="floor-prompt-text" id="floorPrompt">
+        <span>Open the door</span>
+        <span>See who's waiting for you 🚪</span>
+      </div>
+    </div>
+
+    <!-- 視訊通話分割容器 -->
+    <div class="video-chat-container" id="videoChatContainer">
+      <div class="video-win">
+        <div class="video-win-header">
+          <span id="winterVideoTitle">🤠 WINTER</span>
+          <span style="font-size:10px; color:#a2ffb3;">LIVE REC ●</span>
+        </div>
+        <div class="video-win-body">
+          <div class="video-viewport-box" id="winterViewportBox">
+            <div class="video-element-wrapper" id="winterVideoWrapper">
+              <iframe id="iframe_barn_winter" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+              <iframe id="iframe_barn_pponyo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+              <iframe id="iframe_barn_minjeong" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+              <video id="winterVideoDirect" style="width:100%; height:100%; display:none;" autoplay playsinline webkit-playsinline></video>
+              <div class="yt-pointer-guard"></div>
+            </div>
+            <!-- 連線中遮罩 (5.4s) -->
+            <div class="fixed-connecting-shield" id="connectingShield">⭐️ 連線中...</div>
+            <!-- 通話播畢遮罩：完全覆蓋 YouTube 符號與頻道推薦資訊 -->
+            <div class="call-ended-shield" id="callEndedShield" onclick="replayCurrentVideo(event)">
+              <div class="call-ended-badge">🔴 CALL ENDED</div>
+              <button type="button" class="call-replay-btn">🔄 重新通話</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-win">
+        <div class="video-win-header">
+          <span>👤 YOU (LOCAL CAMERA)</span>
+          <button type="button" style="font-size:9px; padding:0 4px;" onclick="initUserWebcam()">重啟鏡頭</button>
+        </div>
+        <div class="video-win-body">
+          <div class="cam-hint" id="camHint">正在連線鏡頭...<br>若跳出詢問請點選「允許」</div>
+          <video id="userCamVideo" class="mirror-cam" autoplay playsinline webkit-playsinline muted></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="barn-selector-bar" id="barnSelectorBar"></div>
+  </div>
+
+  <!-- 1. 視訊微調面板 -->
+  <div class="window modal-win" id="adjustModal" onclick="event.stopPropagation()">
+    <div class="title-bar">
+      <div class="title-bar-text" id="adjustModalTitle">🔍 調視訊畫面與段落秒數</div>
+      <div class="title-bar-controls"><button aria-label="Close" onclick="closeModal('adjustModal')"></button></div>
+    </div>
+    <div class="window-body">
+      <div class="slider-row">
+        <span>畫面縮放:</span>
+        <input type="range" id="adjustScale" min="50" max="250" value="100" oninput="applyLiveAdjust()">
+        <span id="adjustScaleVal">100%</span>
+      </div>
+      <div class="slider-row">
+        <span>水平位置 (X):</span>
+        <input type="range" id="adjustPosX" min="0" max="100" value="50" oninput="applyLiveAdjust()">
+        <span id="adjustPosXVal">50%</span>
+      </div>
+      <div class="slider-row">
+        <span>垂直位置 (Y):</span>
+        <input type="range" id="adjustPosY" min="0" max="100" value="50" oninput="applyLiveAdjust()">
+        <span id="adjustPosYVal">50%</span>
+      </div>
+      <div class="slider-row">
+        <span>起始秒數:</span>
+        <input type="number" id="adjustStartTime" min="0" value="0" oninput="applyLiveAdjust()">
+      </div>
+      <div class="slider-row">
+        <span>結束秒數 (0為無限制):</span>
+        <input type="number" id="adjustEndTime" min="0" value="0" oninput="applyLiveAdjust()">
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:10px;">
+        <button type="button" onclick="resetLiveAdjust()">重置預設</button>
+        <button type="button" style="font-weight:bold; background:#000080; color:#fff;" onclick="saveAndCloseAdjust()">完成並儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 環境與天地比例調整面板 -->
+  <div class="window modal-win" id="envModal" onclick="event.stopPropagation()">
+    <div class="title-bar">
+      <div class="title-bar-text">🏞️ 天空地表比例調整</div>
+      <div class="title-bar-controls"><button aria-label="Close" onclick="closeModal('envModal')"></button></div>
+    </div>
+    <div class="window-body">
+      <div class="slider-row">
+        <span>地平線高低比例:</span>
+        <input type="range" id="horizonRatio" min="40" max="85" value="67" oninput="updateEnvSettings()">
+        <span id="horizonRatioVal">67%</span>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+        <button type="button" style="font-weight:bold; background:#000080; color:#fff;" onclick="saveRanchState(); closeModal('envModal');">確認儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 角色外觀與尺寸面板 -->
+  <div class="window modal-win" id="charModal" onclick="event.stopPropagation()">
+    <div class="title-bar">
+      <div class="title-bar-text">🐶🐴 角色外觀與尺寸設定</div>
+      <div class="title-bar-controls"><button aria-label="Close" onclick="closeModal('charModal')"></button></div>
+    </div>
+    <div class="window-body">
+      <div style="font-size:11px; font-weight:bold; margin-bottom:4px;">🐶 小狗設置</div>
+      <div class="slider-row"><span>圖片網址:</span><input type="text" id="dogImgInput" onchange="updateCharSettings()"></div>
+      <div class="slider-row"><span>大小比例:</span><input type="range" id="dogSizeScale" min="50" max="250" value="130" oninput="updateCharSettings()"><span id="dogSizeScaleVal">130%</span></div>
+      <hr style="margin:6px 0;">
+      <div style="font-size:11px; font-weight:bold; margin-bottom:4px;">🐴 小馬設置</div>
+      <div class="slider-row"><span>圖片網址:</span><input type="text" id="horseImgInput" onchange="updateCharSettings()"></div>
+      <div class="slider-row"><span>大小比例:</span><input type="range" id="horseSizeScale" min="50" max="250" value="115" oninput="updateCharSettings()"><span id="horseSizeScaleVal">115%</span></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+        <button type="button" style="font-weight:bold; background:#000080; color:#fff;" onclick="saveRanchState(); closeModal('charModal');">確認儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 自訂物件面板 -->
+  <div class="window modal-win" id="propsModal" onclick="event.stopPropagation()">
+    <div class="title-bar">
+      <div class="title-bar-text">🌵 自訂物件與仙人掌管理</div>
+      <div class="title-bar-controls"><button aria-label="Close" onclick="closeModal('propsModal')"></button></div>
+    </div>
+    <div class="window-body">
+      <div id="propsListContainer" style="max-height:180px; overflow-y:auto; border:1px inset #fff; padding:4px; margin-bottom:8px; background:#fff;"></div>
+      <button type="button" onclick="addNewCustomProp()" style="font-size:11px; width:100%; margin-bottom:6px;">➕ 新增仙人掌/物件</button>
+      <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+        <button type="button" style="font-weight:bold; background:#000080; color:#fff;" onclick="saveRanchState(); closeModal('propsModal');">確認儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 開始選單 -->
+  <div id="startMenu" class="start-menu" onclick="event.stopPropagation()">
+    <div class="start-menu-banner">
+      <img src="./Pponyohat.png" alt="Pponyo">
+      <span>WINTER WILDWEST</span>
+    </div>
+    <ul>
+      <li onclick="returnToRanchMap(); toggleStartMenu(event);">
+        <img class="menu-custom-icon" src="./Pponyohat.png" alt="Pponyo Dog">
+        <strong>1. 返回視訊主頁</strong>
+      </li>
+      <li>
+        <a href="../playlist/index.html" target="_blank">
+          <svg class="menu-custom-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" fill="#e3edf2" stroke="#222" stroke-width="1.4"/>
+            <path d="M12 2C17.5 2 22 6.5 22 12" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+            <path d="M2 12C2 17.5 6.5 22 12 22" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+            <circle cx="12" cy="12" r="7.5" stroke="#90a4ae" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <circle cx="12" cy="12" r="3.2" fill="#78909c" stroke="#222" stroke-width="1.2"/>
+            <circle cx="12" cy="12" r="1.3" fill="#ffffff"/>
+            <polygon points="10,8.5 15.5,12 10,15.5" fill="#455a64"/>
+          </svg>
+          <strong>2. 前往 WINTER PLAYLIST</strong>
+        </a>
+      </li>
+      <li>
+        <a href="../../index.html" target="_blank">
+          <svg class="menu-custom-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="3" width="20" height="14" rx="1.5" fill="#dcd8cf" stroke="#222" stroke-width="1.4"/>
+            <rect x="4.5" y="5.5" width="15" height="9" fill="#008080" stroke="#777" stroke-width="1"/>
+            <rect x="6" y="7" width="4.5" height="2.5" fill="#ffffff" opacity="0.45"/>
+            <rect x="9.5" y="17" width="5" height="2.5" fill="#b0aba0" stroke="#222" stroke-width="1.2"/>
+            <path d="M5.5 20.5H18.5" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <strong>3. 回到原始 Desktop 網頁</strong>
+        </a>
+      </li>
+      <hr style="margin:4px 0; border:none; border-top:1px solid #7f9db9;">
+      <li onclick="toggleAdmin(event); toggleStartMenu(event);">
+        <svg class="menu-custom-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="3.2" fill="#777"/>
+          <path d="M12 2V4.5M12 19.5V22M2 12H4.5M19.5 12H22M4.93 4.93L6.7 6.7M17.3 17.3L19.07 19.07M4.93 19.07L6.7 17.3M17.3 6.7L19.07 4.93" stroke="#444" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        切換管理員模式
+      </li>
+    </ul>
+  </div>
+
+  <!-- 工作列 -->
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <button type="button" onclick="toggleStartMenu(event)" style="font-weight:bold; display:flex; align-items:center; gap:6px; height:26px; padding:0 8px;">
+        <img src="./Pponyohat.png" style="width:16px; height:16px; object-fit:cover; border-radius:2px;" alt="dog">
+        <span>WINTER</span>
+      </button>
+    </div>
+    <div class="taskbar-right">
+      <a href="https://www.instagram.com/winter_tst" target="_blank">© : winter_tst</a>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASSWORD = "admin";
+    let isAdmin = false;
+
+    // 同步視窗實際高度（相容舊版 iMac Safari 與 iOS Safari，取代不支援的 100dvh）
+    function syncAppHeight() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      document.documentElement.style.setProperty('--app-height', vh + 'px');
+      fitAllVideoIframes();
+    }
+
+    // 方案 A 核心：依據視訊框容器實際寬高比，動態計算 iframe 16:9 滿版覆蓋尺寸（零黑邊、自動隨 iMac 視窗縮放）
+    function fitAllVideoIframes() {
+      const box = document.getElementById('winterViewportBox');
+      if (!box) return;
+      const bw = box.clientWidth;
+      const bh = box.clientHeight;
+      if (!bw || !bh) return;
+
+      const videoRatio = 16 / 9;
+      const boxRatio = bw / bh;
+      // 額外放大 1.16 倍以隱藏 YouTube 頂部標題列與底部控制列
+      const overscan = 1.16;
+
+      let targetW, targetH;
+      if (boxRatio > videoRatio) {
+        // iMac 超寬視窗：寬度吃滿，高度依 16:9 等比例撐大
+        targetW = bw * overscan;
+        targetH = (bw / videoRatio) * overscan;
+      } else {
+        // 直立或較窄視窗：高度吃滿，寬度依 16:9 等比例撐大
+        targetH = bh * overscan;
+        targetW = (bh * videoRatio) * overscan;
+      }
+
+      const iframes = document.querySelectorAll('#winterVideoWrapper iframe');
+      for (let i = 0; i < iframes.length; i++) {
+        iframes[i].style.width = Math.ceil(targetW) + 'px';
+        iframes[i].style.height = Math.ceil(targetH) + 'px';
+      }
+    }
+
+    window.addEventListener('resize', syncAppHeight);
+    window.addEventListener('orientationchange', () => {
+      setTimeout(syncAppHeight, 120);
+    });
+
+    const LOW_SAT_BARN_ICON = `<svg class="barn-icon-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 1.5L1.5 7H3.2V14.5H12.8V7H14.5L8 1.5Z" fill="#b08d74" stroke="#4a2e1b" stroke-width="1.2" stroke-linejoin="round"/><rect x="6.2" y="9.2" width="3.6" height="5.3" fill="#3d2112"/><rect x="4" y="6" width="2.2" height="2.2" fill="#d8cbbd" stroke="#5a3d28" stroke-width="0.7"/><rect x="9.8" y="6" width="2.2" height="2.2" fill="#d8cbbd" stroke="#5a3d28" stroke-width="0.7"/></svg>`;
+
+    const RANCH_MASTER_CONFIG = {
+      "environment": {
+        "horizonRatio": 0.67
+      },
+      "characters": {
+        "dog": {
+          "image": "./Pponyohat.png",
+          "scale": 130
+        },
+        "horse": {
+          "image": "",
+          "scale": 120
+        }
+      },
+      "customProps": [
+        {
+          "id": "prop_cactus_1",
+          "name": "左間隙仙人掌",
+          "image": "",
+          "xRatio": 0.34,
+          "yOffset": 0,
+          "scale": 90
+        },
+        {
+          "id": "prop_cactus_2",
+          "name": "右間隙仙人掌",
+          "image": "",
+          "xRatio": 0.66,
+          "yOffset": 0,
+          "scale": 85
+        }
+      ],
+      "barns": [
+        {
+          "id": "barn_winter",
+          "name": "윈터",
+          "isKorean": true,
+          "customImg": "",
+          "xRatio": 0.18,
+          "videoUrl": "./left_what%20is%20love.mp4",
+          "adjust": { "scale": 100, "x": 50, "y": 50, "start": 0, "end": 0 }
+        },
+        {
+          "id": "barn_pponyo",
+          "name": "Pponyo",
+          "isKorean": false,
+          "customImg": "",
+          "xRatio": 0.5,
+          "videoUrl": "./middle_ponyo.mp4",
+          "adjust": { "scale": 127, "x": 50, "y": 50, "start": 0, "end": 0 }
+        },
+        {
+          "id": "barn_minjeong",
+          "name": "민정",
+          "isKorean": true,
+          "customImg": "",
+          "xRatio": 0.82,
+          "videoUrl": "./right_bye.mp4",
+          "adjust": { "scale": 110, "x": 50, "y": 50, "start": 0, "end": 0 }
+        }
+      ]
+    };
+
+    const CONFIG_KEY = "winter_wildwest_offline_v1";
+    let saved = localStorage.getItem(CONFIG_KEY);
+    let ranchConfig = saved ? JSON.parse(saved) : RANCH_MASTER_CONFIG;
+    let barnsData = ranchConfig.barns;
+
+    let activeBarnIndex = 0;
+    let userCameraStream = null;
+    let ranchAnimFrame = null;
+    let animTimer = 0;
+
+    let cloudList = [
+      { x: 30, yRatio: 0.42, speed: 0.32, scale: 1.15 },
+      { x: 220, yRatio: 0.50, speed: 0.22, scale: 1.0 },
+      { x: 420, yRatio: 0.36, speed: 0.26, scale: 1.1 }
+    ];
+
+    let dogPos = { x: 0, y: 0, targetX: 0, targetY: 0, dir: -1 };
+    let horsePos = { x: 0, y: 0, targetX: 0, targetY: 0, dir: 1 };
+    let isDogHeadingToBarn = false;
+    let isZoomingScene = false;
+    let sceneZoomScale = 1;
+    let targetBarn = null;
+    let endStopTimer = null;
+    let dogBubbleTimer = 0;
+
+    let audioContextUnlocked = false;
+    function unlockSafariAudio() {
+      if (audioContextUnlocked) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          gain.gain.value = 0.0001;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(0);
+          osc.stop(0.04);
+          if (ctx.state === 'suspended') ctx.resume();
+        }
+        audioContextUnlocked = true;
+      } catch(e) {}
+    }
+
+    function normalizeImageUrl(url) {
+      if (!url) return '';
+      if (url.includes('github.com') && url.includes('/blob/')) {
+        return url.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');
+      }
+      const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (m) return `https://lh3.googleusercontent.com/d/${m[1]}`;
+      return url;
+    }
+
+    function setupDynamicFavicon() {
+      const dogImg = new Image();
+      dogImg.crossOrigin = "anonymous";
+      dogImg.src = normalizeImageUrl("./Pponyohat.png");
+      dogImg.onload = () => {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 128;
+          c.height = 128;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 128, 128);
+          ctx.drawImage(dogImg, 8, 8, 112, 112);
+
+          const dataUrl = c.toDataURL('image/png');
+          const fav = document.getElementById('dynamicFavicon');
+          const apple = document.getElementById('dynamicAppleIcon');
+          if (fav) fav.href = dataUrl;
+          if (apple) apple.href = dataUrl;
+        } catch(e) {}
+      };
+    }
+
+    const imageCache = {};
+    function getRawImage(src) {
+      if (!src) return null;
+      src = normalizeImageUrl(src);
+      if (imageCache[src]) return imageCache[src];
+
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.src = src;
+
+      const holder = { img: img, ready: false };
+      imageCache[src] = holder;
+      img.onload = () => { holder.ready = true; };
+      return holder;
+    }
+
+    function handleGlobalClick(e) {
+      unlockSafariAudio();
+      const menu = document.getElementById('startMenu');
+      if (menu && menu.style.display === 'block') {
+        menu.style.display = 'none';
+      }
+    }
+
+    function toggleStartMenu(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('startMenu');
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function extractDriveId(url) {
+      if (!url) return null;
+      const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      return match ? match[1] : null;
+    }
+
+    function extractYoutubeId(url) {
+      if (!url) return null;
+      if (url.includes("shorts/")) return url.split("shorts/")[1].split("?")[0].split("&")[0].substring(0, 11);
+      if (url.includes("v=")) return url.split("v=")[1].substring(0, 11);
+      if (url.includes("youtu.be/")) return url.split("youtu.be/")[1].substring(0, 11);
+      if (url.length === 11 && !url.includes("/") && !url.includes(".")) return url.trim();
+      return null;
+    }
+
+    function saveRanchState() {
+      ranchConfig.barns = barnsData;
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(ranchConfig));
+      renderSelectorChips();
+      preloadAllBarnIframes();
+    }
+
+    function exportRanchState() {
+      saveRanchState();
+      const code = `const RANCH_MASTER_CONFIG = ${JSON.stringify(ranchConfig, null, 2)};`;
+      navigator.clipboard.writeText(code).then(() => {
+        alert("✅ 成功複製配置代碼！貼回 index.html 即可永久儲存。");
+      }).catch(() => {
+        prompt("請複製以下配置代碼：", code);
+      });
+    }
+
+    function toggleAdmin(e) {
+      if (e) e.stopPropagation();
+      if (isAdmin) {
+        isAdmin = false;
+        document.body.classList.remove('admin-mode');
+        alert("已退出管理員模式");
+      } else {
+        const input = prompt("請輸入管理員密碼：");
+        if (input === ADMIN_PASSWORD) {
+          isAdmin = true;
+          document.body.classList.add('admin-mode');
+          alert("登入成功！已解鎖上方管理工具列。");
+        } else if (input !== null) {
+          alert("密碼錯誤！");
+        }
+      }
+    }
+
+    function renderSelectorChips() {
+      const bar = document.getElementById('barnSelectorBar');
+      if (!bar) return;
+      bar.innerHTML = '';
+
+      barnsData.forEach((b, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `barn-chip ${idx === activeBarnIndex ? 'active' : ''} ${b.isKorean ? 'korean-chip' : ''}`;
+        btn.innerHTML = `${LOW_SAT_BARN_ICON}<span>${b.name}</span>`;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          selectBarnAndMove(idx);
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function preloadAllBarnIframes() {
+      barnsData.forEach(b => {
+        const iframe = document.getElementById(`iframe_${b.id}`);
+        if (!iframe) return;
+        const ytId = extractYoutubeId(b.videoUrl);
+        if (ytId) {
+          const adj = b.adjust || { start: 0, end: 0 };
+          const startSec = parseInt(adj.start, 10) || 0;
+          let srcUrl = `https://www.youtube.com/embed/${ytId}?autoplay=0&mute=1&playsinline=1&controls=0&rel=0&iv_load_policy=3&modestbranding=1&enablejsapi=1`;
+          if (startSec > 0) srcUrl += `&start=${startSec}`;
+          if (!iframe.src || iframe.src === 'about:blank') {
+            iframe.src = srcUrl;
+          }
+        }
+      });
+    }
+
+    function returnToRanchMap() {
+      isDogHeadingToBarn = false;
+      isZoomingScene = false;
+      sceneZoomScale = 1;
+      targetBarn = null;
+
+      document.body.classList.remove('in-video-call');
+      const meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', '#7b9cb0');
+
+      document.getElementById('videoChatContainer').classList.remove('active');
+      document.getElementById('ranchCanvasWrap').style.display = 'flex';
+      document.getElementById('ranchHeader').style.display = 'block';
+      document.querySelectorAll('.modal-win').forEach(m => m.style.display = 'none');
+      stopWinterVideo();
+      stopUserWebcam();
+      renderSelectorChips();
+    }
+
+    function selectBarnAndMove(idx) {
+      unlockSafariAudio();
+      activeBarnIndex = idx;
+      renderSelectorChips();
+      targetBarn = barnsData[idx];
+
+      activateAndPlayBarnVideo(targetBarn);
+      applyVideoTransform(targetBarn);
+
+      const canvas = document.getElementById('ranchCanvas');
+      const w = canvas.width;
+      const h = canvas.height;
+      const horizonY = h * (ranchConfig.environment.horizonRatio || 0.67);
+      const barnX = w * targetBarn.xRatio;
+
+      dogPos.targetX = barnX;
+      dogPos.targetY = horizonY + 3;
+      isDogHeadingToBarn = true;
+
+      setTimeout(() => {
+        isZoomingScene = true;
+        setTimeout(() => {
+          enterVideoChat(targetBarn);
+        }, 550);
+      }, 500);
+    }
+
+    function enterVideoChat(barn) {
+      document.body.classList.add('in-video-call');
+      const meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', '#000000');
+
+      document.getElementById('ranchCanvasWrap').style.display = 'none';
+      document.getElementById('ranchHeader').style.display = 'none';
+      
+      const container = document.getElementById('videoChatContainer');
+      container.classList.add('active');
+
+      // 進入視訊畫面後立即依據當前螢幕尺寸計算滿版比例（連續兩幀確保 Safari 版面完成重排）
+      fitAllVideoIframes();
+      requestAnimationFrame(fitAllVideoIframes);
+
+      document.getElementById('winterVideoTitle').innerText = `🤠 WINTER [${barn.name}]`;
+      initUserWebcam();
+    }
+
+    function applyVideoTransform(barn) {
+      const wrapper = document.getElementById('winterVideoWrapper');
+      if (!wrapper) return;
+      const adj = barn.adjust || { scale: 100, x: 50, y: 50, start: 0, end: 0 };
+      const scaleVal = (adj.scale || 100) / 100;
+      const transX = (adj.x - 50);
+      const transY = (adj.y - 50);
+      const tf = `scale(${scaleVal}) translate(${transX}%, ${transY}%)`;
+      wrapper.style.webkitTransform = tf;
+      wrapper.style.transform = tf;
+    }
+
+    // 播放結束時觸發：自動拉起「通話結束」防護遮罩
+    function onVideoEndReached() {
+      const endShield = document.getElementById('callEndedShield');
+      if (endShield) endShield.classList.add('active');
+
+      barnsData.forEach(b => {
+        const el = document.getElementById(`iframe_${b.id}`);
+        if (el && el.contentWindow) {
+          try {
+            el.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+          } catch(e) {}
+        }
+      });
+      const directVideo = document.getElementById('winterVideoDirect');
+      if (directVideo) directVideo.pause();
+    }
+
+    function replayCurrentVideo(e) {
+      if (e) e.stopPropagation();
+      const endShield = document.getElementById('callEndedShield');
+      if (endShield) endShield.classList.remove('active');
+      activateAndPlayBarnVideo(barnsData[activeBarnIndex]);
+    }
+
+    // 監聽 YouTube 播放器廣播事件（狀態 0: YT.PlayerState.ENDED）
+    window.addEventListener('message', (event) => {
+      try {
+        const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        if (data && (data.event === 'infoDelivery' || data.info)) {
+          const info = data.info;
+          if (info && info.playerState === 0) {
+            onVideoEndReached();
+          }
+        }
+      } catch (err) {}
+    });
+
+    function activateAndPlayBarnVideo(barn) {
+      if (endStopTimer) clearTimeout(endStopTimer);
+      unlockSafariAudio();
+
+      const endShield = document.getElementById('callEndedShield');
+      if (endShield) endShield.classList.remove('active');
+
+      const shield = document.getElementById('connectingShield');
+      if (shield) {
+        shield.classList.add('active');
+        clearTimeout(shield._hideTimer);
+      }
+
+      barnsData.forEach(b => {
+        const el = document.getElementById(`iframe_${b.id}`);
+        if (el) {
+          el.classList.remove('active-video');
+          if (b.id !== barn.id && el.contentWindow) {
+            try {
+              el.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+            } catch(e) {}
+          }
+        }
+      });
+
+      const directVideo = document.getElementById('winterVideoDirect');
+      const activeIframe = document.getElementById(`iframe_${barn.id}`);
+      const ytId = extractYoutubeId(barn.videoUrl);
+      const driveId = extractDriveId(barn.videoUrl);
+      const adj = barn.adjust || { scale: 100, x: 50, y: 50, start: 0, end: 0 };
+      const startSec = parseInt(adj.start, 10) || 0;
+      const endSec = parseInt(adj.end, 10) || 0;
+
+      if (ytId && activeIframe) {
+        directVideo.pause(); directVideo.style.display = 'none';
+        activeIframe.classList.add('active-video');
+        fitAllVideoIframes();
+
+        let srcUrl = `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=0&playsinline=1&controls=0&rel=0&iv_load_policy=3&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+        if (startSec > 0) srcUrl += `&start=${startSec}`;
+
+        activeIframe.src = srcUrl;
+
+        const forceTriggerPlay = () => {
+          if (activeIframe.contentWindow) {
+            try {
+              activeIframe.contentWindow.postMessage(JSON.stringify({ event: 'listening' }), '*');
+              activeIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+              activeIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+            } catch(e) {}
+          }
+        };
+
+        setTimeout(forceTriggerPlay, 300);
+        setTimeout(forceTriggerPlay, 800);
+        setTimeout(forceTriggerPlay, 1500);
+
+        if (shield) {
+          shield._hideTimer = setTimeout(() => {
+            forceTriggerPlay();
+            shield.classList.remove('active');
+          }, 5400);
+        }
+
+        if (endSec > startSec) {
+          const duration = (endSec - startSec) * 1000;
+          endStopTimer = setTimeout(() => {
+            onVideoEndReached();
+          }, duration);
+        }
+      } else if (driveId && activeIframe) {
+        directVideo.pause(); directVideo.style.display = 'none';
+        activeIframe.classList.add('active-video');
+        fitAllVideoIframes();
+        activeIframe.src = `https://drive.google.com/file/d/${driveId}/preview`;
+        if (shield) {
+          shield._hideTimer = setTimeout(() => shield.classList.remove('active'), 5400);
+        }
+      } else {
+        if (activeIframe) activeIframe.classList.remove('active-video');
+        directVideo.style.display = 'block';
+        directVideo.loop = false;
+        directVideo.src = barn.videoUrl;
+        try { directVideo.load(); } catch (e) {}
+        if (startSec > 0) {
+          directVideo.addEventListener('loadedmetadata', function onMeta() {
+            directVideo.removeEventListener('loadedmetadata', onMeta);
+            try { directVideo.currentTime = startSec; } catch (e) {}
+          });
+        }
+        directVideo.muted = false;
+        
+        const p = directVideo.play();
+        if (p !== undefined) {
+          p.catch(() => {
+            directVideo.muted = true;
+            directVideo.play().then(() => { directVideo.muted = false; });
+          });
+        }
+
+        directVideo.onended = () => {
+          onVideoEndReached();
+        };
+
+        if (shield) {
+          shield._hideTimer = setTimeout(() => shield.classList.remove('active'), 5400);
+        }
+      }
+    }
+
+    function stopWinterVideo() {
+      if (endStopTimer) clearTimeout(endStopTimer);
+      const shield = document.getElementById('connectingShield');
+      if (shield) {
+        shield.classList.remove('active');
+        clearTimeout(shield._hideTimer);
+      }
+      const endShield = document.getElementById('callEndedShield');
+      if (endShield) endShield.classList.remove('active');
+
+      barnsData.forEach(b => {
+        const el = document.getElementById(`iframe_${b.id}`);
+        if (el && el.contentWindow) {
+          try {
+            el.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+          } catch(e) {}
+          el.classList.remove('active-video');
+        }
+      });
+      const directVideo = document.getElementById('winterVideoDirect');
+      if (directVideo) { directVideo.pause(); directVideo.style.display = 'none'; }
+    }
+
+    function openAdjustModal() {
+      const barn = barnsData[activeBarnIndex];
+      if (!barn) return;
+      const adj = barn.adjust = barn.adjust || { scale: 100, x: 50, y: 50, start: 0, end: 0 };
+
+      document.getElementById('adjustModalTitle').innerText = `🔍 調視訊 (${barn.name})`;
+      document.getElementById('adjustScale').value = adj.scale;
+      document.getElementById('adjustScaleVal').innerText = adj.scale + '%';
+      document.getElementById('adjustPosX').value = adj.x;
+      document.getElementById('adjustPosXVal').innerText = adj.x + '%';
+      document.getElementById('adjustPosY').value = adj.y;
+      document.getElementById('adjustPosYVal').innerText = adj.y + '%';
+      document.getElementById('adjustStartTime').value = adj.start || 0;
+      document.getElementById('adjustEndTime').value = adj.end || 0;
+
+      document.getElementById('adjustModal').style.display = 'block';
+    }
+
+    function applyLiveAdjust() {
+      const barn = barnsData[activeBarnIndex];
+      if (!barn) return;
+
+      const scale = parseInt(document.getElementById('adjustScale').value, 10);
+      const x = parseInt(document.getElementById('adjustPosX').value, 10);
+      const y = parseInt(document.getElementById('adjustPosY').value, 10);
+      const start = parseInt(document.getElementById('adjustStartTime').value, 10) || 0;
+      const end = parseInt(document.getElementById('adjustEndTime').value, 10) || 0;
+
+      document.getElementById('adjustScaleVal').innerText = scale + '%';
+      document.getElementById('adjustPosXVal').innerText = x + '%';
+      document.getElementById('adjustPosYVal').innerText = y + '%';
+
+      barn.adjust = { scale, x, y, start, end };
+      applyVideoTransform(barn);
+    }
+
+    function resetLiveAdjust() {
+      document.getElementById('adjustScale').value = 100;
+      document.getElementById('adjustPosX').value = 50;
+      document.getElementById('adjustPosY').value = 50;
+      document.getElementById('adjustStartTime').value = 0;
+      document.getElementById('adjustEndTime').value = 0;
+      applyLiveAdjust();
+    }
+
+    function saveAndCloseAdjust() {
+      saveRanchState();
+      closeModal('adjustModal');
+      alert("✅ 視訊設定已儲存！");
+      activateAndPlayBarnVideo(barnsData[activeBarnIndex]);
+    }
+
+    function openEnvironmentModal() {
+      const env = ranchConfig.environment;
+      document.getElementById('horizonRatio').value = Math.round(env.horizonRatio * 100);
+      document.getElementById('horizonRatioVal').innerText = Math.round(env.horizonRatio * 100) + '%';
+      document.getElementById('envModal').style.display = 'block';
+    }
+
+    function updateEnvSettings() {
+      const env = ranchConfig.environment;
+      env.horizonRatio = parseInt(document.getElementById('horizonRatio').value, 10) / 100;
+      document.getElementById('horizonRatioVal').innerText = document.getElementById('horizonRatio').value + '%';
+    }
+
+    function openCharactersModal() {
+      const chars = ranchConfig.characters;
+      document.getElementById('dogImgInput').value = chars.dog.image;
+      document.getElementById('dogSizeScale').value = chars.dog.scale;
+      document.getElementById('dogSizeScaleVal').innerText = chars.dog.scale + '%';
+
+      document.getElementById('horseImgInput').value = chars.horse.image;
+      document.getElementById('horseSizeScale').value = chars.horse.scale;
+      document.getElementById('horseSizeScaleVal').innerText = chars.horse.scale + '%';
+
+      document.getElementById('charModal').style.display = 'block';
+    }
+
+    function updateCharSettings() {
+      const chars = ranchConfig.characters;
+      chars.dog.image = normalizeImageUrl(document.getElementById('dogImgInput').value.trim());
+      chars.dog.scale = parseInt(document.getElementById('dogSizeScale').value, 10);
+      document.getElementById('dogSizeScaleVal').innerText = chars.dog.scale + '%';
+
+      chars.horse.image = normalizeImageUrl(document.getElementById('horseImgInput').value.trim());
+      chars.horse.scale = parseInt(document.getElementById('horseSizeScale').value, 10);
+      document.getElementById('horseSizeScaleVal').innerText = chars.horse.scale + '%';
+    }
+
+    function openCustomPropsModal() {
+      renderPropsList();
+      document.getElementById('propsModal').style.display = 'block';
+    }
+
+    function renderPropsList() {
+      const container = document.getElementById('propsListContainer');
+      container.innerHTML = '';
+      if (!ranchConfig.customProps) ranchConfig.customProps = [];
+
+      ranchConfig.customProps.forEach((prop, i) => {
+        const div = document.createElement('div');
+        div.style.padding = '6px';
+        div.style.marginBottom = '6px';
+        div.style.background = '#f0f0f0';
+        div.style.border = '1px solid #999';
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:11px;">
+            <span>#${i+1} ${prop.name}</span>
+            <button type="button" style="font-size:9px;" onclick="removeCustomProp(${i})">刪除</button>
+          </div>
+          <div class="slider-row" style="margin-top:4px;"><span>名稱:</span><input type="text" value="${prop.name}" onchange="updatePropData(${i}, 'name', this.value)"></div>
+          <div class="slider-row"><span>圖片網址:</span><input type="text" value="${prop.image || ''}" placeholder="留空使用像素仙人掌" onchange="updatePropData(${i}, 'image', this.value)"></div>
+          <div class="slider-row"><span>水平位置 (X):</span><input type="range" min="2" max="98" value="${Math.round(prop.xRatio*100)}" oninput="updatePropData(${i}, 'xRatio', this.value/100)"></div>
+          <div class="slider-row"><span>縮放比例:</span><input type="range" min="30" max="200" value="${prop.scale}" oninput="updatePropData(${i}, 'scale', this.value)"></div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function addNewCustomProp() {
+      ranchConfig.customProps.push({
+        id: 'prop_' + Date.now(),
+        name: '仙人掌',
+        image: '',
+        xRatio: 0.34,
+        yOffset: 0,
+        scale: 80
+      });
+      renderPropsList();
+    }
+
+    function updatePropData(idx, key, val) {
+      if (ranchConfig.customProps[idx]) {
+        ranchConfig.customProps[idx][key] = val;
+      }
+    }
+
+    function removeCustomProp(idx) {
+      ranchConfig.customProps.splice(idx, 1);
+      renderPropsList();
+    }
+
+    async function initUserWebcam() {
+      const hint = document.getElementById('camHint');
+      const video = document.getElementById('userCamVideo');
+      stopUserWebcam();
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          hint.style.display = 'block';
+          hint.innerText = "正在連線鏡頭 (僅於本機運作)...";
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" },
+            audio: false
+          });
+          userCameraStream = stream;
+          video.srcObject = stream;
+          hint.style.display = 'none';
+        } catch (err) {
+          hint.style.display = 'block';
+          hint.innerText = "相機未授權或無相機設備\n已維持純 WINTER 視訊模式";
+        }
+      } else {
+        hint.style.display = 'block';
+        hint.innerText = "當前環境不支援調用相機設備";
+      }
+    }
+
+    function stopUserWebcam() {
+      if (userCameraStream) {
+        userCameraStream.getTracks().forEach(t => t.stop());
+        userCameraStream = null;
+      }
+      const v = document.getElementById('userCamVideo');
+      if (v) v.srcObject = null;
+    }
+
+    function editCurrentBarnPrompt() {
+      const b = barnsData[activeBarnIndex];
+      if (!b) return;
+
+      const newName = prompt("重新命名房子名稱：", b.name);
+      if (newName) b.name = newName.trim();
+
+      const newImg = prompt("房子自訂圖片網址 (留空則保持像素木屋)：", b.customImg || "");
+      if (newImg !== null) b.customImg = newImg.trim();
+
+      const url = prompt("更改當前房子影片網址：", b.videoUrl);
+      if (url) {
+        b.videoUrl = url.trim();
+        b.adjust.start = 0;
+        b.adjust.end = 0;
+      }
+
+      saveRanchState();
+      if (document.getElementById('videoChatContainer').classList.contains('active')) {
+        activateAndPlayBarnVideo(b);
+      }
+    }
+
+    // ==============================================================
+    // HTML5 Canvas 系統
+    // ==============================================================
+    function initRanchSystem() {
+      const canvas = document.getElementById('ranchCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const groundTexCanvas = document.createElement('canvas');
+      groundTexCanvas.width = 64;
+      groundTexCanvas.height = 64;
+      const gtCtx = groundTexCanvas.getContext('2d');
+      gtCtx.fillStyle = '#c28c5a';
+      gtCtx.fillRect(0, 0, 64, 64);
+      for (let i = 0; i < 220; i++) {
+        const gx = Math.random() * 64;
+        const gy = Math.random() * 64;
+        gtCtx.fillStyle = Math.random() > 0.5 ? '#b27b4b' : '#d29c69';
+        gtCtx.fillRect(gx, gy, 1.5, 1.5);
+      }
+      const groundPattern = ctx.createPattern(groundTexCanvas, 'repeat');
+
+      function resize() {
+        const wrap = document.getElementById('ranchCanvasWrap');
+        if (!wrap) return;
+        canvas.width = wrap.clientWidth;
+        canvas.height = wrap.clientHeight;
+
+        const horizonY = canvas.height * (ranchConfig.environment.horizonRatio || 0.67);
+
+        const promptEl = document.getElementById('floorPrompt');
+        if (promptEl) {
+          promptEl.style.top = (horizonY + (canvas.height - horizonY) * 0.44) + 'px';
+        }
+
+        if (!isDogHeadingToBarn) {
+          dogPos.x = dogPos.targetX = canvas.width * 0.36;
+          dogPos.y = dogPos.targetY = horizonY + 3;
+          horsePos.x = horsePos.targetX = canvas.width * 0.68;
+          horsePos.y = horsePos.targetY = horizonY;
+        }
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const isMobile = canvas.width < 768;
+        const horizonY = canvas.height * (ranchConfig.environment.horizonRatio || 0.67);
+        let hoveringHouse = false;
+
+        barnsData.forEach((b) => {
+          const bx = canvas.width * b.xRatio;
+          const bw = isMobile ? 96 : 138;
+          const bh = bw * 0.95;
+          if (mx >= bx - bw/2 && mx <= bx + bw/2 && my >= horizonY - bh && my <= horizonY + 10) {
+            hoveringHouse = true;
+          }
+        });
+
+        if (hoveringHouse) {
+          canvas.classList.add('clickable-barn-hover');
+        } else {
+          canvas.classList.remove('clickable-barn-hover');
+        }
+      });
+
+      canvas.addEventListener('click', (e) => {
+        unlockSafariAudio();
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const isMobile = canvas.width < 768;
+        const horizonY = canvas.height * (ranchConfig.environment.horizonRatio || 0.67);
+
+        barnsData.forEach((b, idx) => {
+          const bx = canvas.width * b.xRatio;
+          const bw = isMobile ? 96 : 138;
+          const bh = bw * 0.95;
+
+          if (mx >= bx - bw/2 && mx <= bx + bw/2 && my >= horizonY - bh && my <= horizonY + 15) {
+            selectBarnAndMove(idx);
+          }
+        });
+      });
+
+      function drawFourTierCenteredCloud(x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = '#ffffff';
+
+        ctx.fillRect(-24, 0, 48, 6);
+        ctx.fillRect(-18, -6, 36, 6);
+        ctx.fillRect(-12, -12, 24, 6);
+        ctx.fillRect(-6, -18, 12, 6);
+
+        ctx.restore();
+      }
+
+      function drawLowSatBarn(x, y, width, title, isSelected, customImgUrl, isKorean) {
+        const h = width * 0.92;
+        ctx.save();
+        ctx.translate(x, y);
+
+        if (customImgUrl) {
+          const holder = getRawImage(customImgUrl);
+          if (holder && holder.ready) {
+            ctx.drawImage(holder.img, -width/2, -h, width, h);
+          }
+        } else {
+          ctx.fillStyle = isSelected ? '#844233' : '#6b3728';
+          ctx.fillRect(-width/2, -h, width, h);
+
+          ctx.strokeStyle = '#432219';
+          ctx.lineWidth = 1.4;
+          for (let py = -h + 14; py < 0; py += 14) {
+            ctx.beginPath();
+            ctx.moveTo(-width/2, py);
+            ctx.lineTo(width/2, py);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = '#43261f';
+          ctx.beginPath();
+          ctx.moveTo(-width/2 - 9, -h);
+          ctx.lineTo(0, -h - width * 0.38);
+          ctx.lineTo(width/2 + 9, -h);
+          ctx.closePath();
+          ctx.fill();
+
+          const winSize = width * 0.23;
+          ctx.fillStyle = '#1c0f0c';
+          ctx.fillRect(-winSize/2, -h - width * 0.22, winSize, winSize);
+          ctx.strokeStyle = '#f3eedb';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(-winSize/2, -h - width * 0.22, winSize, winSize);
+          ctx.beginPath();
+          ctx.moveTo(-winSize/2, -h - width * 0.22);
+          ctx.lineTo(winSize/2, -h - width * 0.22 + winSize);
+          ctx.moveTo(winSize/2, -h - width * 0.22);
+          ctx.lineTo(-winSize/2, -h - width * 0.22 + winSize);
+          ctx.stroke();
+
+          const doorW = width * 0.35;
+          const doorH = h * 0.58;
+          ctx.fillStyle = '#170c0a';
+          ctx.fillRect(-doorW/2, -doorH, doorW, doorH);
+
+          ctx.fillStyle = '#b38865';
+          ctx.fillRect(-width * 0.44, -h + 6, width * 0.88, 18);
+          ctx.strokeStyle = '#5a3d28';
+          ctx.lineWidth = 1.0;
+          ctx.strokeRect(-width * 0.44, -h + 6, width * 0.88, 18);
+
+          ctx.fillStyle = '#2d180d';
+          if (isKorean) {
+            ctx.font = 'bold 10.5px "GulimChe", "DotumChe", monospace, sans-serif';
+          } else {
+            ctx.font = 'bold 10px "Pixelated MS Sans Serif", "Courier New", monospace, sans-serif';
+          }
+          ctx.textAlign = 'center';
+          ctx.fillText(title, 0, -h + 19);
+        }
+
+        ctx.restore();
+      }
+
+      function drawScreenshotCactus(x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale * 0.82, scale);
+
+        ctx.fillStyle = '#2b6b55';
+        ctx.fillRect(-3.5, -42, 7, 42);
+        ctx.fillRect(-12, -26, 9, 5);
+        ctx.fillRect(-12, -37, 5, 12);
+        ctx.fillRect(3.5, -26, 9, 5);
+        ctx.fillRect(8.5, -37, 5, 12);
+
+        ctx.restore();
+      }
+
+      function drawFadingSpeechBubble(x, y, text, alpha) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.font = "bold 11px monospace";
+        const textW = ctx.measureText(text).width;
+        const padX = 8;
+        const boxW = textW + padX * 2;
+        const boxH = 20;
+
+        ctx.translate(x, y);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(-boxW / 2, -boxH, boxW, boxH);
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(-boxW / 2, -boxH, boxW, boxH);
+
+        ctx.beginPath();
+        ctx.moveTo(-4, 0);
+        ctx.lineTo(0, 5);
+        ctx.lineTo(4, 0);
+        ctx.closePath();
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "#000000";
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(-3, -1.5, 6, 2);
+
+        ctx.fillStyle = "#000000";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, 0, -boxH / 2);
+
+        ctx.restore();
+      }
+
+      function drawNaturalWalkingHorse(x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale * (horsePos.dir > 0 ? 1 : -1), scale);
+
+        const bob = Math.sin(animTimer * 5.5) * 1.0;
+        const trot = Math.sin(animTimer * 5.5) * 3.5;
+
+        const chars = ranchConfig.characters;
+        if (chars.horse.image) {
+          const holder = getRawImage(chars.horse.image);
+          if (holder && holder.ready) {
+            const hw = 56;
+            const hh = 46;
+            ctx.drawImage(holder.img, -hw/2, -hh + bob, hw, hh);
+            ctx.restore();
+            return;
+          }
+        }
+
+        ctx.fillStyle = '#220f08';
+        ctx.fillRect(-22, -30 + bob, 5, 20);
+
+        ctx.fillStyle = '#6b351a';
+        ctx.fillRect(-17, -22 + bob, 9, 13);
+        ctx.fillRect(6, -24 + bob, 14, 15);
+
+        ctx.fillStyle = '#7a3e21';
+        ctx.fillRect(-18, -32 + bob, 38, 20);
+        ctx.fillStyle = '#632f17';
+        ctx.fillRect(-16, -17 + bob, 34, 6);
+
+        ctx.fillStyle = '#7a3e21';
+        ctx.beginPath();
+        ctx.moveTo(8, -28 + bob);
+        ctx.lineTo(19, -43 + bob);
+        ctx.lineTo(26, -40 + bob);
+        ctx.lineTo(15, -16 + bob);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#220f08';
+        ctx.fillRect(8, -43 + bob, 7, 18);
+
+        ctx.fillStyle = '#7a3e21';
+        ctx.fillRect(18, -48 + bob, 15, 12);
+        ctx.fillRect(29, -45 + bob, 6, 7);
+        ctx.fillStyle = '#1c0b05';
+        ctx.fillRect(32, -43 + bob, 2.5, 2.5);
+
+        ctx.fillStyle = '#110502';
+        ctx.fillRect(23, -46 + bob, 3, 3);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(23.5, -46 + bob, 1, 1);
+
+        ctx.fillStyle = '#542611';
+        ctx.fillRect(19, -53 + bob, 4, 6);
+
+        ctx.fillStyle = '#5c2d16';
+        ctx.fillRect(-14 + trot, -11 + bob, 4.5, 12);
+        ctx.fillRect(8 - trot, -11 + bob, 5, 12);
+
+        ctx.fillStyle = '#72371b';
+        ctx.fillRect(-7 - trot, -11 + bob, 4.5, 12);
+        ctx.fillRect(14 + trot, -11 + bob, 5, 12);
+
+        ctx.fillStyle = '#180a04';
+        ctx.fillRect(-14 + trot, 0, 4.5, 3);
+        ctx.fillRect(8 - trot, 0, 5, 3);
+        ctx.fillRect(-7 - trot, 0, 4.5, 3);
+        ctx.fillRect(14 + trot, 0, 5, 3);
+
+        ctx.restore();
+      }
+
+      function drawGroundedDog(x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale * (dogPos.dir > 0 ? 1 : -1), scale);
+
+        const bob = Math.sin(animTimer * 5) * 0.5;
+        const chars = ranchConfig.characters;
+
+        if (chars.dog.image) {
+          const holder = getRawImage(chars.dog.image);
+          if (holder && holder.ready) {
+            const dw = 48;
+            const dh = 48;
+            ctx.drawImage(holder.img, -dw/2, -dh + 5 + bob, dw, dh);
+            ctx.restore();
+            return;
+          }
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-12, -18 + bob, 24, 14);
+        ctx.fillRect(6, -26 + bob, 13, 11);
+        ctx.fillStyle = '#d2a679';
+        ctx.fillRect(4, -28 + bob, 4, 8);
+
+        ctx.fillStyle = '#000';
+        ctx.fillRect(14, -23 + bob, 2.5, 2.5);
+        ctx.fillRect(17, -20 + bob, 2.5, 2);
+
+        ctx.fillStyle = '#7a4b22';
+        ctx.fillRect(2, -30 + bob, 18, 3);
+        ctx.fillRect(5, -35 + bob, 12, 5.5);
+
+        ctx.fillStyle = '#ededed';
+        ctx.fillRect(-9, -4 + bob, 3.5, 5);
+        ctx.fillRect(-2, -4 + bob, 3.5, 5);
+        ctx.fillRect(4, -4 + bob, 3.5, 5);
+        ctx.fillRect(9, -4 + bob, 3.5, 5);
+
+        ctx.restore();
+      }
+
+      function renderLoop() {
+        animTimer += 0.04;
+        dogBubbleTimer += 0.04;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const w = canvas.width;
+        const h = canvas.height;
+        const isMobile = w < 768;
+        const horizonY = h * (ranchConfig.environment.horizonRatio || 0.67);
+
+        ctx.save();
+
+        if (isZoomingScene) {
+          sceneZoomScale += (4.2 - sceneZoomScale) * 0.12;
+          const focusX = targetBarn ? w * targetBarn.xRatio : dogPos.x;
+          const focusY = horizonY - 20;
+          ctx.translate(w / 2, h / 2);
+          ctx.scale(sceneZoomScale, sceneZoomScale);
+          ctx.translate(-focusX, -focusY);
+        }
+
+        ctx.fillStyle = '#7b9cb0';
+        ctx.fillRect(0, 0, w, horizonY);
+
+        cloudList.forEach(cl => {
+          cl.x += cl.speed;
+          if (cl.x > w + 60) cl.x = -60;
+          drawFourTierCenteredCloud(cl.x, horizonY * cl.yRatio, isMobile ? cl.scale * 0.8 : cl.scale * 1.15);
+        });
+
+        ctx.fillStyle = groundPattern;
+        ctx.fillRect(0, horizonY, w, h - horizonY);
+
+        ctx.fillStyle = '#643818';
+        ctx.fillRect(0, horizonY, w, 5);
+
+        const propsToRender = isMobile 
+          ? (ranchConfig.customProps || []).slice(0, 1) 
+          : (ranchConfig.customProps || []);
+
+        propsToRender.forEach(prop => {
+          const px = w * prop.xRatio;
+          const py = horizonY + (prop.yOffset || 0);
+          const pScale = ((prop.scale || 100) / 100) * (isMobile ? 0.95 : 1.15);
+          if (prop.image) {
+            const pHolder = getRawImage(prop.image);
+            if (pHolder && pHolder.ready) {
+              const pw = 28 * pScale;
+              const ph = 28 * pScale;
+              ctx.drawImage(pHolder.img, px - pw/2, py - ph, pw, ph);
+            }
+          } else {
+            drawScreenshotCactus(px, py, pScale);
+          }
+        });
+
+        const barnBaseW = isMobile ? 96 : 138;
+        barnsData.forEach((b, idx) => {
+          const bx = w * b.xRatio;
+          drawLowSatBarn(bx, horizonY, barnBaseW, b.name, idx === activeBarnIndex, b.customImg, b.isKorean);
+        });
+
+        const dogScale = ((ranchConfig.characters.dog.scale || 130) / 100) * (isMobile ? 1.25 : 1.35);
+        const horseScale = ((ranchConfig.characters.horse.scale || 120) / 100) * (isMobile ? 1.0 : 1.2);
+
+        if (isDogHeadingToBarn) {
+          dogPos.dir = (dogPos.targetX > dogPos.x) ? 1 : -1;
+          dogPos.x += (dogPos.targetX - dogPos.x) * 0.12;
+          dogPos.y += (dogPos.targetY - dogPos.y) * 0.12;
+        } else {
+          dogPos.x += dogPos.dir * 0.38;
+          if (dogPos.x < w * 0.08) dogPos.dir = 1;
+          if (dogPos.x > w * 0.42) dogPos.dir = -1;
+
+          horsePos.x += horsePos.dir * 0.45;
+          if (horsePos.x < w * 0.58) horsePos.dir = 1;
+          if (horsePos.x > w * 0.90) horsePos.dir = -1;
+        }
+
+        drawNaturalWalkingHorse(horsePos.x, horsePos.y, horseScale);
+        drawGroundedDog(dogPos.x, dogPos.y, dogScale);
+
+        const cycleTime = 15;
+        const showDuration = 3.0;
+        const fadeTime = 0.4;
+
+        const currentCycle = dogBubbleTimer % cycleTime;
+        const cycleIndex = Math.floor(dogBubbleTimer / cycleTime);
+
+        if (currentCycle <= showDuration) {
+          let alpha = 1.0;
+          if (currentCycle < fadeTime) {
+            alpha = currentCycle / fadeTime;
+          } else if (currentCycle > showDuration - fadeTime) {
+            alpha = (showDuration - currentCycle) / fadeTime;
+          }
+
+          const bubbleText = (cycleIndex % 2 === 0) ? "Pponyo!!" : "Saddle Up";
+          drawFadingSpeechBubble(dogPos.x, dogPos.y - 50 * dogScale, bubbleText, alpha);
+        }
+
+        ctx.restore();
+
+        ranchAnimFrame = requestAnimationFrame(renderLoop);
+      }
+
+      renderLoop();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        unlockSafariAudio();
+        syncAppHeight();
+        const canvas = document.getElementById('ranchCanvas');
+        if (canvas) {
+          const wrap = document.getElementById('ranchCanvasWrap');
+          if (wrap) {
+            canvas.width = wrap.clientWidth;
+            canvas.height = wrap.clientHeight;
+          }
+        }
+      }
+    });
+
+    window.addEventListener("pageshow", () => {
+      unlockSafariAudio();
+      syncAppHeight();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncAppHeight();
+      setupDynamicFavicon();
+      renderSelectorChips();
+      preloadAllBarnIframes();
+      initRanchSystem();
+    });
+  </script>
+</body>
+</html>

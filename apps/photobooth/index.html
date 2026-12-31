@@ -1,0 +1,1651 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=a6a04d4e-e910-4c7e-8a89-2b52c6ee3f0e
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Winter Photo Booth｜Happy Winter Day</title>
+<meta name="description" content="2027.01.01–01.03 來跟炡合照吧" />
+<meta property="og:title" content="Winter Photo Booth｜Happy Winter Day" />
+<meta property="og:description" content="2027.01.01–01.03 來跟炡合照吧" />
+<style>
+  :root{
+    --grey:#c0c0c0; --grey-d:#7b7b7b; --grey-dd:#404040;
+    --paper:#f7f5ef; --navy:#102a43; --blue:#2456c8; --red:#c1272d;
+    --ink:#1c1c1c;
+    --bevel-out:inset -2px -2px 0 var(--grey-dd), inset 2px 2px 0 #ffffff, inset -4px -4px 0 var(--grey-d), inset 4px 4px 0 #dfdfdf;
+    --bevel-in:inset -2px -2px 0 #ffffff, inset 2px 2px 0 var(--grey-dd), inset -4px -4px 0 #dfdfdf, inset 4px 4px 0 var(--grey-d);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%; height:100dvh; overflow:hidden}
+  body{
+    margin:0; color:var(--ink); height:100dvh; overflow:hidden; display:flex;
+    font-family:"Noto Sans TC", system-ui, -apple-system, "PingFang TC", sans-serif;
+    background-color:#0d2138;
+    background-image:
+      radial-gradient(ellipse 55% 40% at 12% 8%, rgba(70,130,220,.5), transparent 65%),
+      radial-gradient(ellipse 45% 55% at 92% 88%, rgba(36,86,200,.45), transparent 65%),
+      radial-gradient(ellipse 30% 25% at 85% 12%, rgba(150,190,240,.28), transparent 70%),
+      radial-gradient(ellipse 35% 30% at 5% 92%, rgba(90,140,210,.3), transparent 70%);
+    padding:10px 12px max(10px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{font-family:inherit; cursor:pointer}
+  button:focus-visible, label:focus-visible{outline:2px dotted var(--navy); outline-offset:-5px}
+  .slab{font-family:"Rokkitt","Noto Sans TC",serif}
+  .hand{font-family:"Caveat","Noto Sans TC",cursive}
+
+  /* ---------- XP window ---------- */
+  .window{
+    flex:1; min-width:0; min-height:0; width:100%; height:100%; max-height:100%;
+    max-width:1160px; margin:0 auto; background:var(--grey);
+    box-shadow:var(--bevel-out), 10px 12px 0 rgba(4,12,24,.45);
+    padding:5px; display:flex; flex-direction:column;
+  }
+  .titlebar{
+    display:flex; align-items:center; gap:10px; padding:5px 8px 5px 12px; flex:none;
+    background:linear-gradient(90deg,#5a7186,#6b8296 55%,#5a7186);
+    color:#fff; user-select:none;
+  }
+  .titlebar .t-icon{font-size:17px; line-height:1}
+  .titlebar .t-name{
+    font-family:"Rokkitt",serif; font-weight:800; letter-spacing:.18em;
+    font-size:clamp(14px,2.4vw,19px); text-shadow:1px 1px 0 rgba(0,0,0,.45);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .titlebar .t-star{color:#f2c94c; font-size:14px}
+  .win-btns{margin-left:auto; display:flex; gap:4px; flex:none}
+  .win-btns span{
+    width:26px; height:24px; display:flex; align-items:center; justify-content:center;
+    background:var(--grey); color:#222; font-size:13px; font-weight:900; line-height:1;
+    box-shadow:var(--bevel-out);
+  }
+  .menubar{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap; flex:none;
+    padding:5px 12px 2px; font-size:13.5px; color:#222;
+  }
+  .menubar .tag{
+    background:var(--red); color:#fff; font-weight:900; letter-spacing:.12em;
+    padding:3px 10px; font-size:12.5px;
+  }
+  .menubar .m-item b{text-decoration:underline; font-weight:700}
+  .menubar .spacer{flex:1}
+  .fs-btn{
+    background:var(--grey); border:none; box-shadow:var(--bevel-out);
+    font-weight:700; font-size:13px; padding:6px 14px; min-height:34px; color:#1c1c1c;
+  }
+  .fs-btn:active{box-shadow:var(--bevel-in)}
+  .paper{
+    background:var(--paper); margin:5px 4px 4px; padding:13px 20px 14px;
+    box-shadow:var(--bevel-in);
+    position:relative; overflow:hidden;
+    flex:1; min-height:0; display:flex;
+  }
+  .paper::before,.paper::after{
+    content:"✦"; position:absolute; color:rgba(36,86,200,.16); font-size:110px; line-height:1; pointer-events:none;
+  }
+  .paper::before{top:-24px; right:2%}
+  .paper::after{bottom:-34px; left:1%; font-size:84px}
+  .taskbar{
+    display:flex; align-items:center; gap:12px; padding:4px 8px 2px; flex:none;
+  }
+  .start-btn{
+    background:var(--grey); box-shadow:var(--bevel-out); border:none;
+    font-family:"Rokkitt",serif; font-weight:800; letter-spacing:.14em; font-size:15px;
+    padding:7px 18px 7px 12px; display:inline-flex; gap:8px; align-items:center; color:var(--navy);
+  }
+  .start-btn .sq{display:inline-grid; grid-template-columns:1fr 1fr; gap:2px; width:16px; height:16px}
+  .start-btn .sq i{display:block}
+  .taskbar .task{
+    box-shadow:var(--bevel-in); padding:7px 16px; font-size:13px; font-weight:700;
+    background:#d4d4d4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .taskbar .clock{
+    margin-left:auto; box-shadow:var(--bevel-in); padding:7px 14px;
+    font-size:13px; font-weight:700; background:#d4d4d4; white-space:nowrap;
+  }
+  @media(max-width:640px){ .taskbar .task{display:none} .paper{padding:16px 12px 20px} }
+
+  .screen{display:none; position:relative; z-index:1}
+  .screen.on{display:flex; flex-direction:column; flex:1; min-height:0; width:100%;
+    overflow:hidden;
+    animation:screenIn .38s cubic-bezier(.22,1,.36,1) both}
+  .screen.on>*{flex:none}
+  .screen.on>.carousel,.screen.on>.stage-area,.screen.on>.check-wrap,.screen.on>.final-area{flex:1 1 auto; min-height:0}
+  @keyframes screenIn{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+  h1,h2{margin:0; line-height:1.25}
+  .lead{text-align:center; color:#4c4238; font-size:14.5px; line-height:1.5; margin:5px auto 0; max-width:640px}
+  .privacy{font-size:12px; color:#7a6f60; margin:8px 0 0; line-height:1.5; text-align:center}
+  .fan-note{font-size:11.5px; color:#7a6f60; letter-spacing:.04em; white-space:nowrap}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:none; background:var(--grey); color:var(--ink); box-shadow:var(--bevel-out);
+    font-size:16px; font-weight:900; padding:10px 26px; min-height:48px; text-decoration:none;
+  }
+  .btn:active{box-shadow:var(--bevel-in)}
+  .btn.primary{background:var(--blue); color:#fff; box-shadow:5px 5px 0 var(--navy)}
+  .btn.primary:active{transform:translate(3px,3px); box-shadow:2px 2px 0 var(--navy)}
+  .btn.huge{font-size:clamp(20px,3.4dvh,26px); padding:12px 46px; letter-spacing:.06em}
+  .btnrow{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:12px; align-items:center}
+  .backlink{background:none; border:none; font-weight:700; font-size:14.5px; color:#4c4238; text-decoration:underline; padding:10px 14px; min-height:44px}
+  .pillrow{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; align-items:center}
+  .pill{
+    border:none; background:var(--grey); color:var(--ink); box-shadow:var(--bevel-out);
+    font-weight:900; font-size:16px; padding:9px 22px; min-height:46px; white-space:nowrap;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .pill.on{box-shadow:var(--bevel-in); background:#dcdcdc; color:var(--navy)}
+  .pill.on::before{content:"● "; color:var(--red); font-size:11px; vertical-align:2px}
+  .pill:active{box-shadow:var(--bevel-in)}
+
+  /* ---------- home ---------- */
+  .home-head{text-align:center}
+  .home-head h1{
+    font-family:"Rokkitt",serif; font-weight:800; text-transform:uppercase;
+    letter-spacing:.1em; font-size:clamp(24px,4.6dvh,40px); color:var(--navy);
+  }
+  .home-head h1 .star{color:var(--red); font-size:.62em; vertical-align:.35em}
+  .home-head .sub{font-weight:900; font-size:clamp(16px,2.6vw,20px); margin-top:4px; letter-spacing:.14em}
+  .carousel{position:relative; width:100%; margin:10px auto 0; flex:1; min-height:0;
+    display:flex; align-items:center; justify-content:center; container-type:size}
+  .card-preview{
+    width:min(880px,100%,calc(max(200px,100dvh - 455px)*12/7));
+    width:min(880px,100cqw,calc(100cqh*12/7)); flex:none;
+    aspect-ratio:12/7; border:3px solid #141414; display:flex; position:relative;
+    overflow:hidden; touch-action:pan-y; user-select:none;
+    box-shadow:8px 8px 0 rgba(16,42,67,.35); background:#333;
+    transition:background-color .35s ease; will-change:transform,opacity;
+  }
+  .cp-cover{width:32%; position:relative; flex:none; overflow:hidden; container-type:inline-size}
+  .cp-cover svg.pattern{position:absolute; inset:0; width:100%; height:100%}
+  .cp-cover-inner{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:2.5%; padding:6% 7%; text-align:center;
+  }
+  .polaroid{
+    background:#fff; padding:4.5% 4.5% 13%; width:72%; max-height:62%;
+    box-shadow:4px 5px 0 rgba(0,0,0,.35); transform:rotate(-2deg);
+    display:flex; flex-direction:column;
+  }
+  .polaroid .ph{position:relative; overflow:hidden; aspect-ratio:1/1.08; width:100%}
+  /* cover Winter: one dimension only (height here, or width via the
+     inline style for group A) — the other follows the source ratio */
+  .polaroid .ph img{position:absolute; bottom:0; left:50%; transform:translateX(-50%); height:104%; display:block}
+  .cp-hand{font-family:"Caveat",cursive; font-weight:700; line-height:1.05; font-size:11cqw; white-space:nowrap}
+  .cp-date{font-size:4.4cqw; letter-spacing:.14em; font-weight:700; opacity:.92; white-space:nowrap}
+  .cp-grid{
+    flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(2,1fr); gap:1.4%;
+    padding:1.6% 1.6% 1.6% 1.2%; position:relative;
+  }
+  .cp-text{display:flex; flex-direction:column; align-items:center; gap:4px}
+  .cp-cell{border:2.5px solid #141414; position:relative; overflow:hidden; transition:background .35s ease}
+  .cp-cell img.pure-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none}
+  .cp-cell.pure img.pure-img{display:block}
+  .cp-cell.pure .winter-slot{display:none}
+  .card-preview.swap-next{animation:swapNext .34s cubic-bezier(.22,1,.36,1)}
+  .card-preview.swap-prev{animation:swapPrev .34s cubic-bezier(.22,1,.36,1)}
+  @keyframes swapNext{from{opacity:.35; transform:translateX(26px)} to{opacity:1; transform:none}}
+  @keyframes swapPrev{from{opacity:.35; transform:translateX(-26px)} to{opacity:1; transform:none}}
+  /* Winter is sized by HEIGHT only; her width follows the source
+     image's own aspect ratio, so she can never be stretched. */
+  .winter-slot{position:absolute; bottom:0; pointer-events:none; z-index:3;
+    transition:height .45s cubic-bezier(.22,1,.36,1), width .45s cubic-bezier(.22,1,.36,1),
+               left .45s cubic-bezier(.22,1,.36,1), right .45s cubic-bezier(.22,1,.36,1)}
+  .winter-slot img{width:auto; height:100%; display:block;
+    transform:var(--flip,none);
+    filter:drop-shadow(0 7px 9px rgba(0,0,0,.30))}
+  .winter-slot img.winter-in{animation:winterIn .48s cubic-bezier(.22,1,.36,1) both}
+  @keyframes winterIn{from{opacity:0; transform:var(--flip,none) translateY(18px)}
+    to{opacity:1; transform:var(--flip,none)}}
+  .arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:4;
+    width:48px; height:64px; border:none; background:var(--grey); box-shadow:var(--bevel-out);
+    font-size:24px; font-weight:900; color:var(--navy); padding:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .arrow:active{box-shadow:var(--bevel-in)}
+  .arrow.prev{left:6px; left:calc(50% - min(440px,50cqw,50cqh*12/7) - 12px)}
+  .arrow.next{right:6px; right:calc(50% - min(440px,50cqw,50cqh*12/7) - 12px)}
+  @media(max-width:640px){
+    .arrow{width:32px; height:50px; font-size:19px}
+    .titlebar .t-name{font-size:12.5px; letter-spacing:.09em}
+    .win-btns span{width:22px; height:20px; font-size:11px}
+    .menubar .m-hide{display:none}
+    .theme-name{font-size:15px}
+    .theme-name small{font-size:12px; letter-spacing:.08em}
+  }
+  .theme-line{display:flex; gap:16px; justify-content:center; align-items:center; margin-top:10px; flex-wrap:wrap}
+  .theme-name{font-size:17px; font-weight:900; letter-spacing:.06em}
+  .theme-name small{font-family:"Rokkitt",serif; font-size:14px; color:#7a6f60; letter-spacing:.14em; margin-left:8px; text-transform:uppercase}
+  .dots{display:flex; gap:8px}
+  .dots button{width:22px; height:22px; border:2px solid #141414; padding:0; transition:transform .25s ease}
+  .home-controls{margin-top:11px; display:flex; gap:16px; justify-content:center; align-items:center; flex-wrap:wrap}
+  .space-hint{font-size:13px; color:#7a6f60; text-align:center}
+  @media(max-width:640px){.space-hint{display:none}}
+  .file-btn{position:relative; overflow:hidden}
+  .file-btn input{position:absolute; inset:0; opacity:0; cursor:pointer; font-size:0}
+  .alert{
+    display:none; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:20;
+    width:min(600px,92%); background:#fff; border:2px solid var(--navy);
+    box-shadow:6px 6px 0 rgba(16,42,67,.4); padding:18px; font-size:15px; line-height:1.75; text-align:center;
+  }
+  .alert.on{display:block}
+  .alert .btn{margin-top:12px}
+
+  /* ---------- shoot ---------- */
+  .shoot-title{text-align:center; font-size:clamp(21px,4dvh,32px); font-weight:900; letter-spacing:.08em; color:var(--navy); line-height:1.15}
+  .shot-counter{text-align:center; font-family:"Rokkitt",serif; font-weight:800;
+    font-size:clamp(17px,2.8dvh,24px); letter-spacing:.3em; color:var(--navy); margin-top:2px; line-height:1.2}
+  .red-start{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:7;
+    width:clamp(118px,22vw,152px); height:clamp(118px,22vw,152px); border-radius:50%;
+    border:5px solid #fff; background:radial-gradient(circle at 35% 30%,#e0483f,var(--red) 62%,#9c1a20);
+    color:#fff; font-family:"Noto Sans TC",sans-serif; font-weight:900; letter-spacing:.1em;
+    font-size:clamp(21px,3.6vw,28px); line-height:1.15;
+    box-shadow:0 10px 0 rgba(0,0,0,.35), 0 0 0 0 rgba(193,39,45,.55);
+    animation:redPulse 1.6s ease-out infinite;
+    transition:transform .15s ease, opacity .25s ease;
+  }
+  .red-start small{display:block; font-family:"Noto Sans TC",sans-serif; font-size:15px; letter-spacing:.3em; margin-top:2px}
+  .red-start:active{transform:translate(-50%,-50%) scale(.93)}
+  .red-start.hide{opacity:0; pointer-events:none; transform:translate(-50%,-50%) scale(.8)}
+  @keyframes redPulse{
+    0%{box-shadow:0 10px 0 rgba(0,0,0,.35), 0 0 0 0 rgba(193,39,45,.5)}
+    70%{box-shadow:0 10px 0 rgba(0,0,0,.35), 0 0 0 26px rgba(193,39,45,0)}
+    100%{box-shadow:0 10px 0 rgba(0,0,0,.35), 0 0 0 0 rgba(193,39,45,0)}
+  }
+  .check-wrap{width:100%; margin:8px auto 0; flex:1; min-height:0; container-type:size;
+    display:flex; align-items:center; justify-content:center}
+  #checkImg{width:min(940px,100%,calc(max(220px,100dvh - 345px)*12/7));
+    width:min(940px,100cqw,calc(100cqh*12/7)); flex:none;
+    height:auto; display:block; border:3px solid #141414;
+    box-shadow:9px 9px 0 rgba(16,42,67,.4); background:#fff; aspect-ratio:12/7; object-fit:cover}
+  .shoot-title .hand{color:var(--red); font-size:1.2em; letter-spacing:0}
+  .stage-area{flex:1; min-height:0; width:100%; margin-top:10px; container-type:size;
+    display:flex; align-items:center; justify-content:center}
+  .stage{
+    position:relative; margin:0 auto; aspect-ratio:582/495; flex:none;
+    width:min(780px,100%,calc(max(220px,100dvh - 390px)*582/495));
+    width:min(780px,100cqw,calc(100cqh*582/495));
+    background:#1d1d1d; overflow:hidden; box-shadow:var(--bevel-in);
+    outline:3px solid #141414; outline-offset:-3px;
+  }
+  .stage video{width:100%; height:100%; object-fit:cover; transform:scaleX(-1); display:block;
+    opacity:0; transition:opacity .45s ease}
+    /* No beauty filter at all: the preview is the raw camera feed,
+       exactly as the camera sees it, and the captured still is
+       composed untouched — original colors, original sharpness. */
+  .stage.live video{opacity:1}
+  .stage .winter-slot{z-index:3}
+  .rec{
+    position:absolute; left:3%; top:3.5%; z-index:4; display:flex; align-items:center; gap:8px;
+    color:#fff; font-family:"Rokkitt",serif; font-weight:800; letter-spacing:.22em; font-size:15px;
+    text-shadow:1px 1px 0 rgba(0,0,0,.6);
+  }
+  .rec i{width:13px; height:13px; border-radius:50%; background:var(--red); display:block; animation:blink 1.1s steps(2) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.rec i{animation:none}}
+  .shot-badge{
+    position:absolute; right:3%; top:3.5%; z-index:4; background:var(--paper);
+    border:2px solid #141414; font-weight:900; font-size:clamp(13px,2.4vw,17px); padding:4px 14px;
+  }
+  .countdown{position:absolute; inset:0; z-index:5; display:none; align-items:center; justify-content:center; pointer-events:none}
+  .countdown.on{display:flex}
+  .countdown span{
+    font-family:"Rokkitt",serif; font-weight:800; font-size:clamp(110px,26vw,210px);
+    color:#fff; line-height:1; text-shadow:7px 7px 0 var(--navy);
+  }
+  .countdown span.tick{animation:tick .95s ease}
+  @keyframes tick{0%{transform:scale(1.35); opacity:.4} 35%{transform:scale(1); opacity:1} 100%{transform:scale(.96); opacity:.95}}
+  @keyframes readyPop{from{opacity:0; transform:translateY(-14px) scale(.94)} to{opacity:1; transform:none}}
+  .flash{position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:6}
+  .flash.go{animation:flash .45s ease}
+  @keyframes flash{0%{opacity:0}15%{opacity:.95}100%{opacity:0}}
+  .progress{display:flex; gap:10px; justify-content:center; margin-top:16px; align-items:center}
+  .progress i{width:15px; height:15px; border:2.5px solid #141414; background:#fff; display:block}
+  .progress i.now{background:#f2c94c; transform:scale(1.25)}
+  .progress i.done{background:var(--blue)}
+  .thumbs{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
+    width:min(460px,100%,40dvh); margin:8px auto 0}
+  .thumb{position:relative; aspect-ratio:582/495; border:2.5px solid #141414; overflow:hidden; background:#e8e0d2;
+    transition:transform .3s cubic-bezier(.22,1,.36,1), outline-color .2s ease}
+  .thumb img.shot{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none; z-index:1}
+  .thumb img.shot.pop{animation:thumbPop .45s cubic-bezier(.22,1,.36,1) both}
+  @keyframes thumbPop{from{opacity:0; transform:scale(1.14)} to{opacity:1; transform:none}}
+  .thumb .num{
+    position:absolute; left:5px; top:5px; z-index:4; width:24px; height:24px;
+    background:var(--paper); border:2px solid #141414; font-weight:900; font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .thumb.sel{outline:3px solid var(--red); outline-offset:2px; transform:scale(1.045)}
+
+  /* ---------- final ---------- */
+  .final-area{flex:1; min-height:0; width:100%; margin-top:8px; container-type:size;
+    display:flex; align-items:center; justify-content:center; position:relative}
+  .final-wrap{width:min(940px,100%,calc(max(220px,100dvh - 460px)*12/7));
+    width:min(940px,100cqw,calc(100cqh*12/7)); flex:none;
+    margin:0 auto; position:relative; overflow:hidden;
+    aspect-ratio:12/7;
+    border:3px solid #141414; box-shadow:9px 9px 0 rgba(16,42,67,.4); background:#fff}
+  .printer-slot{height:14px; background:#241a12; border-radius:0 0 8px 8px;
+    position:absolute; top:0; left:4%; right:4%; z-index:2; transition:opacity .5s ease}
+  #finalImg{width:100%; height:100%; object-fit:cover; display:block; background:#fff;
+    transform:translateY(-103%); transition:transform 1s cubic-bezier(.22,1,.36,1)}
+  #screen-final.revealed #finalImg{transform:none}
+  #screen-final.revealed .printer-slot{opacity:0}
+  #screen-final .final-actions{opacity:0; transform:translateY(14px); pointer-events:none;
+    transition:opacity .5s ease .35s, transform .5s cubic-bezier(.22,1,.36,1) .35s}
+  #screen-final.revealed .final-actions{opacity:1; transform:none; pointer-events:auto}
+  .developing{text-align:center; font-family:"Caveat",cursive; font-size:26px; font-weight:700;
+    color:var(--red); margin:4px 0 0; line-height:1.15; min-height:30px}
+  .print-progress{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5;
+    width:min(400px,86%); display:none; background:rgba(247,245,239,.96);
+    border:3px solid #141414; box-shadow:6px 6px 0 rgba(16,42,67,.4); padding:16px 22px 14px}
+  .print-progress.on{display:block}
+  .print-track{height:16px; border:2.5px solid #141414; background:#fff; overflow:hidden}
+  .print-fill{height:100%; width:0%; background:var(--blue)}
+  .print-pct{text-align:center; font-weight:900; font-size:14px; margin-top:6px; letter-spacing:.1em}
+  .printer-icon{display:block; margin:0 auto 10px; animation:printerBob .7s ease-in-out infinite alternate}
+  @keyframes printerBob{from{transform:translateY(0)} to{transform:translateY(3px)}}
+  .auto-note{text-align:center; font-size:12.5px; color:#7a6f60; margin:8px 0 0; line-height:1.45}
+  .final-actions{display:flex; gap:20px; justify-content:center; align-items:center}
+  .final-main{min-width:0}
+  .final-actions .btnrow{margin-top:10px}
+  /* QR scan download: appears beside the buttons only after the photo
+     uploaded and its link came back; hidden entirely on any failure */
+  .qr-box{display:none; flex:none; flex-direction:column; align-items:center;
+    background:#fff; border:3px solid #141414; box-shadow:6px 6px 0 rgba(16,42,67,.4);
+    padding:12px 14px 10px; text-align:center}
+  .qr-box.on{display:flex; animation:readyPop .45s cubic-bezier(.22,1,.36,1) both}
+  .qr-box canvas{width:clamp(104px,17dvh,140px); height:auto; display:block; image-rendering:pixelated}
+  .qr-title{font-weight:900; font-size:15.5px; margin-top:7px; letter-spacing:.04em}
+  .qr-note{font-size:12.5px; color:#7a6f60; margin-top:1px}
+  /* short windows (e.g. a Mac Safari window ~720–860px tall): everything —
+     titlebar, heading, card, frame name/dots, A/B + start, taskbar — stays
+     on one screen, no scrolling at any step */
+  @media (max-height:860px){
+    body{padding:6px 8px max(6px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+    .titlebar{padding:3px 6px 3px 10px}
+    .menubar{padding:3px 10px 0}
+    .menubar .m-hide{display:none}
+    .fs-btn{min-height:30px; padding:4px 12px}
+    .paper{margin:4px 3px 3px; padding:9px 16px 9px}
+    .taskbar{padding:2px 6px 0}
+    .start-btn,.taskbar .task,.taskbar .clock{padding:5px 12px}
+    .lead,.privacy,.space-hint,.print-note{display:none}
+    .home-head h1{font-size:clamp(22px,4dvh,34px)}
+    .home-head .sub{font-size:16px; margin-top:2px}
+    .carousel{margin-top:7px}
+    .theme-line{margin-top:7px}
+    .home-controls{margin-top:8px}
+    .pill{min-height:42px; padding:7px 18px}
+    .btn.huge{font-size:clamp(19px,3dvh,24px); padding:10px 38px}
+    .btnrow{margin-top:8px}
+    .shoot-title{font-size:clamp(20px,3.6dvh,28px)}
+    .shot-counter{font-size:clamp(15px,2.4dvh,20px)}
+    .thumbs{width:min(420px,100%,34dvh); margin-top:6px}
+    .stage-area{margin-top:7px}
+    .developing{font-size:22px; min-height:24px; margin-top:2px}
+    .check-wrap,.final-area{margin-top:5px}
+    .auto-note{font-size:11.5px; margin-top:5px}
+    .final-actions .btnrow{margin-top:7px}
+  }
+  @media (max-height:640px){
+    .home-head .sub{display:none}
+    .thumbs{width:min(360px,100%,28dvh)}
+    .developing{display:none}
+    .auto-note{display:none}
+    #autoNote{display:block}
+  }
+  @media (max-width:640px){
+    body{padding:6px 6px max(6px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+    .paper{padding:10px 10px 12px}
+    .btn.huge{padding:11px 30px}
+    .home-head .sub{font-size:15px}
+    .lead{font-size:13.5px}
+    .menubar{flex-wrap:nowrap; gap:10px}
+    .menubar .m-item{display:none}
+    .fs-btn{margin-left:auto}
+    .home-head h1{font-size:23px; white-space:nowrap; letter-spacing:.05em}
+    .arrow{display:none} /* swipe the card or tap the color dots instead */
+    .theme-line{gap:12px; flex-wrap:nowrap}
+    .theme-name{font-size:15px; white-space:nowrap}
+    .theme-name small{display:none}
+    .dots{gap:6px}
+    .dots button{width:18px; height:18px}
+    .pill{font-size:14.5px; padding:8px 14px; min-height:44px}
+    .home-controls{gap:10px}
+    .final-actions{gap:12px}
+    .qr-box{padding:9px 10px 8px}
+    .qr-box canvas{width:96px}
+    .qr-title{font-size:13.5px}
+    .qr-note{font-size:11.5px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .screen.on,.card-preview.swap-next,.card-preview.swap-prev,.winter-slot img.winter-in,
+    .thumb img.shot.pop,.red-start,.printer-icon,.qr-box.on{animation:none}
+    #finalImg,.winter-slot,.thumb{transition:none}
+    #finalImg{transform:none}
+    #screen-final .final-actions{opacity:1; transform:none; pointer-events:auto; transition:none}
+  }
+  @media print{
+    @page{size:landscape; margin:8mm}
+    html,body{height:auto}
+    body{background:#fff; padding:0; overflow:visible; display:block}
+    .window{box-shadow:none; padding:0; background:#fff; max-width:none; display:block}
+    .titlebar,.menubar,.taskbar{display:none !important}
+    .paper{box-shadow:none; margin:0; padding:0; background:#fff; display:block}
+    .paper::before,.paper::after{display:none}
+    .paper > *:not(#screen-final), #screen-final > *:not(.final-area){display:none !important}
+    #screen-final{display:block !important}
+    .final-area{display:block; margin:0}
+    .print-progress{display:none !important}
+    .final-wrap{width:100%; max-width:none; margin:0; border:none; box-shadow:none; overflow:visible}
+    .printer-slot{display:none}
+    #finalImg{border:none; box-shadow:none; width:100%; transform:none}
+  }
+</style>
+<link rel="preload" as="image" href="assets/fd2f8577f0ec.png">
+<link rel="preload" as="image" href="assets/f4a1178865fd.png">
+<link rel="preload" as="image" href="assets/6cfda37a77f5.png">
+<link rel="preload" as="image" href="assets/b3fc1bcdd51f.png">
+<link rel="preload" as="image" href="assets/3d335d3bb3bd.png">
+<style>#nl-badge-frame{display:none !important;}</style></head>
+<body>
+<div class="window">
+  <div class="titlebar">
+    <span class="t-icon" aria-hidden="true">📸</span>
+    <span class="t-name">WINTER PHOTO BOOTH</span>
+    <span class="t-star" aria-hidden="true">✦</span>
+    <span class="win-btns" aria-hidden="true"><span>_</span><span>□</span><span>✕</span></span>
+  </div>
+  <div class="menubar">
+    <span class="tag">2027.01.01–01.03</span>
+    <span class="m-item"><b>H</b>appy Winter Day</span>
+    <span class="m-item m-hide" id="menuCells">✦ 跟炡合照四格</span>
+    <span class="spacer"></span>
+    <button class="fs-btn" id="fsBtn" type="button">全螢幕</button>
+  </div>
+
+  <div class="paper">
+    <!-- ===== Home / pick ===== -->
+    <section class="screen on" id="screen-home">
+      <div class="home-head">
+        <h1><span class="star">✦</span> Happy Winter Day <span class="star">✦</span></h1>
+        <div class="sub" id="homeSub">來跟炡合照吧</div>
+        <p class="lead" id="homeLead">選好框和炡的姿勢，按開始就會自動倒數連拍四格。</p>
+      </div>
+
+      <div class="carousel">
+        <button class="arrow prev" id="prevTheme" aria-label="上一款框">‹</button>
+        <div class="card-preview" id="cardPreview">
+          <div class="cp-cover" id="cpCover"></div>
+          <div class="cp-grid" id="cpGrid"></div>
+        </div>
+        <button class="arrow next" id="nextTheme" aria-label="下一款框">›</button>
+      </div>
+
+      <div class="theme-line">
+        <span class="theme-name" id="themeName"></span>
+        <span class="dots" id="themeDots"></span>
+      </div>
+
+      <div class="home-controls">
+        <div class="pillrow" role="group" aria-label="合照或민정版（無合照）">
+          <button class="pill mode-pill on" data-mode="duo">合照</button>
+          <button class="pill mode-pill" data-mode="pure">민정版（無合照）</button>
+        </div>
+        <div class="pillrow" role="group" aria-label="炡的姿勢組">
+          <button class="pill group-pill on" data-group="A">A 組</button>
+          <button class="pill group-pill" data-group="B">B 組</button>
+          <button class="pill group-pill" data-group="C">C 組</button>
+        </div>
+        <button class="btn primary huge" id="startBtn">開始合照</button>
+      </div>
+      <div class="btnrow" style="margin-top:2px; gap:6px">
+        <span class="space-hint">現場電腦也可以按空白鍵開始 ·</span>
+        <label class="backlink file-btn" id="uploadLabel" tabindex="0">沒有相機？上傳照片也可以<input type="file" id="uploadPhotos" accept="image/*" multiple></label>
+        <span class="fan-note">非官方粉絲應援活動</span>
+      </div>
+
+      <div class="alert" id="cameraAlert" role="alert"></div>
+      <p class="privacy">照片在這台裝置處理；完成後會上傳一份供手機掃描下載，連結一天後失效。</p>
+    </section>
+
+    <!-- ===== Shoot ===== -->
+    <section class="screen" id="screen-shoot">
+      <h2 class="shoot-title" id="shootTitle" aria-live="polite"></h2>
+      <div class="shot-counter" id="shotCounter">1 / 4</div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="stage-area">
+      <div class="stage" id="stage">
+        <video id="video" playsinline muted autoplay></video>
+        <div class="winter-slot" id="stageWinter"></div>
+        <div class="rec"><i></i>REC</div>
+        <div class="shot-badge" id="shotBadge">第 1 / 4 格</div>
+        <button class="red-start" id="redStart" type="button">開始拍<small>點我開始</small></button>
+        <div class="countdown" id="countdown"><span id="countNum">5</span></div>
+        <div class="flash" id="flash"></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ===== Check ===== -->
+    <section class="screen" id="screen-check">
+      <h2 class="shoot-title" id="checkTitle">這張合照 <span class="hand">喜歡嗎？</span></h2>
+      <p class="developing" id="checkDeveloping">照片整理中… ✦</p>
+      <div class="check-wrap"><img id="checkImg" alt="跟炡的四格合照預覽"></div>
+      <div class="btnrow">
+        <button class="btn primary huge" id="continueBtn">繼續 →</button>
+        <button class="btn" id="checkRetakeBtn" style="font-size:19px; padding:13px 36px">重拍</button>
+      </div>
+    </section>
+
+    <!-- ===== Final ===== -->
+    <section class="screen" id="screen-final">
+      <h2 class="shoot-title" id="finalTitle">Printing… <span class="hand">just a moment</span></h2>
+      <p class="developing" id="developing">Printing… ✦</p>
+      <div class="final-area">
+      <div class="print-progress" id="printProgress">
+        <svg class="printer-icon" width="92" height="72" viewBox="0 0 92 72" aria-hidden="true">
+          <rect x="24" y="2" width="44" height="22" fill="#fff" stroke="#141414" stroke-width="3"/>
+          <rect x="8" y="20" width="76" height="30" rx="6" fill="#46301f" stroke="#141414" stroke-width="3"/>
+          <rect x="8" y="20" width="76" height="9" rx="4" fill="#d9a441"/>
+          <circle cx="74" cy="40" r="3.5" fill="#7fc97f"/>
+          <rect x="22" y="46" width="48" height="24" fill="#fff" stroke="#141414" stroke-width="3"/>
+          <path d="M28 54h36M28 61h24" stroke="#c1272d" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="print-track"><div class="print-fill" id="printFill"></div></div>
+        <div class="print-pct" id="printPct">0%</div>
+      </div>
+      <div class="final-wrap" id="finalWrap"><div class="printer-slot" aria-hidden="true"></div><img id="finalImg" alt="跟炡的四格合照成品"></div>
+      </div>
+      <canvas id="finalCanvas" width="1800" height="1050" style="display:none"></canvas>
+      <div class="final-actions">
+      <div class="final-main">
+      <div class="btnrow">
+        <a class="btn primary huge" id="downloadBtn" href="#" download="winter-photobooth.png">下載照片</a>
+        <button class="btn" id="shareBtn" style="display:none; font-size:19px; padding:13px 36px">分享照片</button>
+      </div>
+      <p class="auto-note">下載沒反應？長按（手機）或按右鍵（電腦）上面的照片，選「儲存圖片」—
+        <a id="openImgLink" href="#" target="_blank" rel="noopener" style="color:#2456c8; font-weight:700">或點這裡開新分頁</a>再儲存。</p>
+      <div class="btnrow" style="margin-top:8px">
+        <button class="btn" id="retakeBtn">再拍一次</button>
+        <button class="btn" id="nextGuestBtn">下一位 →</button>
+      </div>
+      <p class="auto-note print-note">列印：打開下載好的照片印，或按 Ctrl / ⌘ + P</p>
+      <p class="auto-note" id="autoNote" style="margin-top:2px"></p>
+      </div>
+      <div class="qr-box" id="qrBox">
+        <canvas id="qrCanvas" width="360" height="360" role="img" aria-label="手機掃描下載照片的 QR code"></canvas>
+        <div class="qr-title">手機掃描下載照片</div>
+        <div class="qr-note">連結一天後失效</div>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="taskbar">
+    <span class="start-btn"><span class="sq" aria-hidden="true"><i style="background:#c1272d"></i><i style="background:#2456c8"></i><i style="background:#3d5c48"></i><i style="background:#d9a441"></i></span>WINTER</span>
+    <span class="task">📸 WINTER PHOTO BOOTH — Happy Winter Day ✦</span>
+    <span class="clock" id="clock">--:--</span>
+  </div>
+</div>
+
+<script>
+/* QR Code Generator for JavaScript
+   Copyright (c) 2009 Kazuhiko Arase — MIT license
+   http://www.opensource.org/licenses/mit-license.php
+   Embedded in the page so QR codes render offline, no external CDN. */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- data ---------- */
+  // Interaction-first calibration: every size/position is chosen around
+  // what the guest does beside her — gestures meeting mid-cell, heads at
+  // a similar height, her head slightly smaller than the guest's.
+  // side: where Winter stands. h: her height as a fraction of the cell
+  // height — the ONLY size input. Her width is always derived from the
+  // source image's own aspect ratio (displayed width = displayed height
+  // x naturalWidth/naturalHeight), in the preview, the viewfinder, the
+  // thumbnails and the final canvas alike, so she is never stretched,
+  // squashed or re-proportioned; her face and body keep the exact
+  // proportions of the source photo. off: edge offset (negative bleeds
+  // a source-photo cut edge behind the frame). top: head offset from
+  // the cell top (others anchor to the bottom, so the waist cut of
+  // every card photo hides behind the cell's bottom frame). Nothing is
+  // mirrored; original colors only.
+  //
+  // Three groups, A, B and C, each at its approved calibration (head
+  // slightly smaller than the guest's). Outer cut edges bleed off the
+  // frame; waist cuts hide behind the cell's bottom frame.
+  //   fm1 right, cheek heart on the hand toward mid-cell; the guest
+  //       stands left and answers with a right-hand cheek heart,
+  //       leaning in. The re-repaired cutout (991x1220) has her raised
+  //       arm whole again at natural thickness — forearm and elbow
+  //       reaching toward the guest — and she is pushed right until
+  //       her hair and torso bleed behind the right frame exactly like
+  //       fm2's (off -.10), with no straight cut edge anywhere.
+  //   fm2 right, YA hand toward mid-cell, wink; guest YAs back.
+  //   fm3 right, both hands flowering under her chin; guest mirrors.
+  //   fm4 right, one flowering hand under her cheek; guest mirrors.
+  //   fm5 is not a cell: it is group A's cover polaroid (see COVER).
+  //   B group (new series): c20 left close-up pout with the cola
+  //       bottle toward mid-cell; c14 right hooded face-cup; c19 left
+  //       squat looking up at camera; c18 right standing full figure
+  //       (also group B's cover polaroid).
+  //   C group: c15 left wooden-door squat; c13 right squat glancing
+  //       sideways; c12 left black-wall pout, narrow side profile
+  //       enlarged so her head matches the other cells; c11 right
+  //       look-back (also group C's cover polaroid).
+  //   B/C poses use the SAME size rule as group A: height h=.97 of
+  //   the cell (A is .96), head near the cell top, body flush to one
+  //   side edge, the other half left for the guest. Width follows
+  //   the source aspect ratio (about 48-57% of the cell, like A).
+  //   c12 is the one exception: its narrow side profile read too
+  //   small even at h=1.20 flush to the left edge, so it is
+  //   enlarged further to h=1.42 and shifted right (off .055,
+  //   clear of the left frame, body ending near mid-cell so the
+  //   guest keeps the right half), sunk bot:-.445 so the head
+  //   stays whole near the cell top and the bottom frame crops
+  //   through the lower jacket, like c11's jacket/skirt crop.
+  //   Squat poses sit
+  //   bot:.004 so knees, hands and shoes stay whole inside the
+  //   cell; poses the source photo itself crops (c20 torso, c18
+  //   skirt, c11 leg) sit bot:-.004 flush to the cell's bottom
+  //   edge, exactly like group A's waist crop, so nothing floats
+  //   or looks cut off.
+  //   Sides alternate so the guest switches sides each shot.
+  var POSES = [
+    {src:"assets/fd2f8577f0ec.png", name:"臉頰愛心",                 side:"R", h:.96, off:-.10},
+    {src:"assets/f4a1178865fd.png", name:"YA 眨眼",                    side:"R", h:.96, off:-.012},
+    {src:"assets/6cfda37a77f5.png", name:"托腮開花",                 side:"R", h:.96, off:-.015},
+    {src:"assets/b3fc1bcdd51f.png", name:"開花托臉",               side:"R", h:.96, off:-.010},
+    {src:"assets/3d335d3bb3bd.png", name:"學院微笑",                                       side:"R", h:.96, off:-.015},
+    {src:"assets/0462d296f420.png", name:"可樂瓶嘟嘴", side:"L", h:.97, off:-.012, bot:-.004},
+    {src:"assets/f1626c6813ae.png", name:"連帽托臉",   side:"R", h:.97, off:-.004, bot:.004},
+    {src:"assets/882a51d86d5d.png", name:"蹲姿看鏡頭", side:"L", h:.97, off:-.004, bot:.004},
+    {src:"assets/31056797c6e9.png", name:"站姿全身",   side:"R", h:.97, off:-.006, bot:-.004},
+    {src:"assets/aa54c93b4cd1.png", name:"木門蹲姿",   side:"L", h:.97, off:-.004, bot:.004},
+    {src:"assets/cfcd05dfb39f.png", name:"蹲姿側看",   side:"R", h:.97, off:-.004, bot:.004},
+    {src:"assets/3484ee04f7ba.png", name:"黑牆嘟嘴",   side:"L", h:1.42, off:.055, bot:-.445},
+    {src:"assets/8566bd11f427.png", name:"黑牆回眸",   side:"R", h:.97, off:-.006, bot:-.004}
+  ];
+  var GROUPS = { A:[0,1,2,3], B:[5,6,7,8], C:[9,10,11,12] };
+  // Cover polaroid follows the group: A gets fm5 so the school-uniform
+  // look runs through the whole card, B gets the standing c18 and C
+  // the look-back c11, so each card's cover matches its series.
+  // fm5 is fitted by WIDTH only (93% of the photo area,
+  // centered, anchored near the top) so both shoulders — white puff
+  // sleeves included — stay whole inside the polaroid and the photo
+  // area's bottom edge crops her at the waist; fitting her by height
+  // is what used to shave a shoulder off. c18/c11 keep the height fit
+  // (scale = fraction of the photo area height, bottom-anchored).
+  var COVER = { A:{idx:4, width:.93}, B:{idx:8, scale:.98}, C:{idx:12, scale:.98} };
+  // 민정版（無合照）mode: the same four poses per group, but no guest,
+  // and Winter stays at exactly the duo slot's size and place.
+  // Group A cells 2–4 keep their pre-rendered plates of the ORIGINAL
+  // Japan FM scans (own cream studio background kept, scanner
+  // watermark below the cell's bottom edge); each plate already
+  // matches the cell ratio, so preview and final canvas fill 1:1.
+  // Cell 1 is the exception: in the original scan her raised arm
+  // runs out of the photo, so the plate showed it cut off mid-forearm.
+  // It instead reuses the duo fm1 cutout — arm re-repaired whole —
+  // at the exact duo size/place over the plate's cream studio color.
+  // Groups B and C do NOT use their original photo backgrounds
+  // (restaurant clutter reads as noise with no guest beside her):
+  // they reuse the duo cutouts over one clean solid studio color —
+  // the same sand #ead9bd in all four cells of each group, for a
+  // unified look that still lets her blonde hair read.
+  // Original colors, no retouch, never stretched.
+  var PURE = {
+    A:[null,"assets/815c111018df.png","assets/24daef923b79.png","assets/35af730eeaab.png"]
+  };
+  // cell 1's cream, sampled from the original plate's studio backdrop
+  var PURE_A_FM1_BG = ["#f2f0df","#e7e3d3","#dbd6c8"];
+  var PURE_B_BG = ["#ead9bd","#ead9bd","#ead9bd","#ead9bd"];
+  var PURE_C_BG = ["#ead9bd","#ead9bd","#ead9bd","#ead9bd"];
+
+  // No filters or retouch on any frame: the guest is the raw camera
+  // image, preview and final alike, and Winter stays in her original
+  // colors — never filtered, faded, or made transparent.
+  var THEMES = [
+    {id:"brick",   name:"磚紅小星紋",     en:"Brick Star",    card:"#9e3a2b", ink:"#f7ecd9",
+     studio:["#f3e2d2","#e6c9ac"]},
+    {id:"cactus",  name:"仙人掌綠格紋",   en:"Cactus Plaid",  card:"#42543c", ink:"#f2ecd8",
+     studio:["#e4ead8","#efe9d4"]},
+    {id:"denim",   name:"丹寧藍金星",     en:"Denim Rodeo",   card:"#2c4a68", ink:"#f6ecd7",
+     studio:["#dfe7ee","#f4efe2"]},
+    {id:"desert",  name:"沙漠奶油大星",   en:"Desert Cream",  card:"#ecd9ae", ink:"#4a3220",
+     studio:["#f8eeda","#ecd6ae"]},
+    {id:"leather", name:"深棕皮革金星芒", en:"Leather Brown", card:"#46301f", ink:"#f3e7d3",
+     studio:["#eae1d0","#d6c7ac"]}
+  ];
+
+  var state = {
+    theme:4, group:"A", mode:"duo",
+    photos:[null,null,null,null], current:0,
+    stream:null, seq:0, screen:"home",
+    finalTimer:null, finalLeft:0, starting:false
+  };
+  var poseImgs = POSES.map(function(p,idx){
+    var i=new Image(); i.decoding="async";
+    if(idx<5){ i.src=p.src; if(i.decode) i.decode().catch(function(){}); }
+    return i;
+  });
+  function ensurePoseImgs(){
+    groupPoses().concat([coverPose().idx]).forEach(function(idx){
+      var i=poseImgs[idx];
+      if(!i.getAttribute("src")){ i.src=POSES[idx].src; if(i.decode) i.decode().catch(function(){}); }
+    });
+  }
+  function shotCount(){ return groupPoses().length; }
+  function resetPhotos(){ state.photos=[]; for(var i=0;i<shotCount();i++) state.photos.push(null); }
+  function theme(){ return THEMES[state.theme]; }
+  function groupPoses(){ return GROUPS[state.group]; }
+  function coverPose(){ return COVER[state.group]; }
+  // group A pure plates load lazily, only once someone picks 민정版（無合照）;
+  // group B/C pure needs no plates (duo cutouts on solid colors)
+  var pureImgs={};
+  function ensurePure(group){
+    if(!PURE[group]) return [];
+    if(!pureImgs[group]){
+      pureImgs[group]=PURE[group].map(function(src){
+        if(!src) return null; // A cell 1 draws the fm1 cutout, no plate
+        var i=new Image(); i.decoding="async"; i.src=src;
+        if(i.decode) i.decode().catch(function(){});
+        return i;
+      });
+    }
+    return pureImgs[group];
+  }
+  function rng(seed){ return function(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }; }
+
+  /* ---------- cover patterns (shared by preview SVG + final canvas) ---------- */
+  // items in normalized cover space (x,y in 0..1, s = size rel. to cover width)
+  function patternItems(t){
+    var r, items=[], i, x, y;
+    if(t.id==="brick"){
+      // small four-point stars in offset rows
+      for(y=0;y<11;y++) for(x=0;x<6;x++){
+        items.push({k:"spark", x:(x+.5+(y%2?.28:-.05))/6, y:(y+.5)/11, s:.030,
+                    c:(x+y)%3===0?"#e8b34b":"rgba(247,236,217,.75)"});
+      }
+    } else if(t.id==="denim"){
+      // small true five-point stars, sparse, kept to the edges so they never
+      // sit on the polaroid (x .19–.81, y .14–.58) or the title/date below it
+      var dstars=[[.09,.05,.026],[.32,.035,.018],[.58,.055,.022],[.83,.04,.017],[.93,.11,.024],
+                  [.06,.19,.019],[.94,.25,.02],[.05,.4,.023],[.95,.47,.018],[.06,.62,.02],
+                  [.94,.66,.024],[.1,.83,.022],[.9,.85,.019],[.3,.95,.025],[.56,.93,.018],
+                  [.8,.96,.023],[.17,.12,.015],[.87,.16,.015],[.45,.1,.014],[.68,.88,.015]];
+      dstars.forEach(function(p,i){
+        items.push({k:"star", x:p[0], y:p[1], s:p[2],
+                    c:i%4===3?"rgba(246,236,215,.85)":"#e0aa3e", rot:(i%5-2)*.14});
+      });
+    } else if(t.id==="desert"){
+      var spots=[[.11,.07],[.88,.05],[.07,.34],[.93,.36],[.09,.66],[.92,.68],[.14,.9],[.86,.92],[.5,.05],[.5,.96]];
+      spots.forEach(function(p,i){
+        items.push({k:"star", x:p[0], y:p[1], s:.062+((i*37)%4)*.011,
+                    c:i%2?"rgba(176,106,58,.5)":"rgba(160,84,44,.45)", rot:(i%5-2)*.12});
+      });
+    } else if(t.id==="leather"){
+      // small four-point sparkles, sparse and edge-biased, clear of photo + text
+      var lsparks=[[.1,.06,.04],[.36,.04,.026],[.64,.06,.032],[.88,.05,.024],[.94,.16,.036],
+                   [.06,.24,.028],[.95,.38,.026],[.05,.5,.034],[.94,.58,.03],[.07,.72,.026],
+                   [.93,.76,.036],[.13,.88,.032],[.87,.9,.027],[.34,.96,.038],[.62,.94,.025],[.18,.14,.02]];
+      lsparks.forEach(function(p,i){
+        items.push({k:"spark", x:p[0], y:p[1], s:p[2],
+                    c:i%3===2?"rgba(243,231,211,.8)":"#c9a24d"});
+      });
+    }
+    return items;
+  }
+  function sparkPath(cx,cy,s){
+    var q=s*.16;
+    return "M"+cx+" "+(cy-s)+" Q"+(cx+q)+" "+(cy-q)+" "+(cx+s)+" "+cy
+         +" Q"+(cx+q)+" "+(cy+q)+" "+cx+" "+(cy+s)
+         +" Q"+(cx-q)+" "+(cy+q)+" "+(cx-s)+" "+cy
+         +" Q"+(cx-q)+" "+(cy-q)+" "+cx+" "+(cy-s)+" Z";
+  }
+  function starPts(cx,cy,r,rot){
+    var pts=[];
+    for(var i=0;i<10;i++){
+      var rad=i%2?r*.46:r, a=-Math.PI/2+(rot||0)+i*Math.PI/5;
+      pts.push((cx+Math.cos(a)*rad).toFixed(1)+","+(cy+Math.sin(a)*rad).toFixed(1));
+    }
+    return pts.join(" ");
+  }
+  var patternCache={};
+  function patternSVG(t){
+    if(patternCache[t.id]) return patternCache[t.id];
+    var W=576,H=1050,out="";
+    out+='<rect width="'+W+'" height="'+H+'" fill="'+t.card+'"/>';
+    if(t.id==="cactus"){
+      var i;
+      for(i=0;i<7;i++){
+        out+='<rect x="'+(i*96)+'" width="46" height="'+H+'" fill="rgba(24,38,24,.35)"/>';
+        out+='<rect y="'+(i*168)+'" width="'+W+'" height="78" fill="rgba(24,38,24,.28)"/>';
+        out+='<rect x="'+(i*96+62)+'" width="5" height="'+H+'" fill="rgba(242,236,216,.5)"/>';
+        out+='<rect y="'+(i*168+104)+'" width="'+W+'" height="5" fill="rgba(242,236,216,.45)"/>';
+      }
+      out+='<rect width="26" height="'+H+'" fill="rgba(46,32,20,.55)"/>';
+    }
+    patternItems(t).forEach(function(it){
+      var cx=it.x*W, cy=it.y*H, s=it.s*W;
+      if(it.k==="spark") out+='<path d="'+sparkPath(cx,cy,s)+'" fill="'+it.c+'"/>';
+      else out+='<polygon points="'+starPts(cx,cy,s,it.rot)+'" fill="'+it.c+'"/>';
+    });
+    // paper grain
+    var r=rng(99);
+    for(var g=0;g<90;g++){
+      out+='<circle cx="'+(r()*W).toFixed(0)+'" cy="'+(r()*H).toFixed(0)+'" r="1.4" fill="'
+          +(r()<.5?"rgba(255,255,255,.06)":"rgba(0,0,0,.07)")+'"/>';
+    }
+    patternCache[t.id]='<svg class="pattern" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+out+'</svg>';
+    return patternCache[t.id];
+  }
+  function cSpark(ctx,cx,cy,s,fill){
+    var q=s*.16;
+    ctx.save(); ctx.beginPath();
+    ctx.moveTo(cx,cy-s);
+    ctx.quadraticCurveTo(cx+q,cy-q,cx+s,cy);
+    ctx.quadraticCurveTo(cx+q,cy+q,cx,cy+s);
+    ctx.quadraticCurveTo(cx-q,cy+q,cx-s,cy);
+    ctx.quadraticCurveTo(cx-q,cy-q,cx,cy-s);
+    ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); ctx.restore();
+  }
+  function cStar(ctx,cx,cy,r,fill,rot){
+    ctx.save(); ctx.beginPath();
+    for(var i=0;i<10;i++){
+      var rad=i%2?r*.46:r, a=-Math.PI/2+(rot||0)+i*Math.PI/5;
+      var px=cx+Math.cos(a)*rad, py=cy+Math.sin(a)*rad;
+      i?ctx.lineTo(px,py):ctx.moveTo(px,py);
+    }
+    ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); ctx.restore();
+  }
+  function drawPatternCanvas(ctx,t,x,y,w,h){
+    ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+    ctx.fillStyle=t.card; ctx.fillRect(x,y,w,h);
+    var i;
+    if(t.id==="cactus"){
+      var u=w/576;
+      for(i=0;i<7;i++){
+        ctx.fillStyle="rgba(24,38,24,.35)"; ctx.fillRect(x+i*96*u,y,46*u,h);
+        ctx.fillStyle="rgba(24,38,24,.28)"; ctx.fillRect(x,y+i*168*u,w,78*u);
+        ctx.fillStyle="rgba(242,236,216,.5)"; ctx.fillRect(x+(i*96+62)*u,y,5*u,h);
+        ctx.fillStyle="rgba(242,236,216,.45)"; ctx.fillRect(x,y+(i*168+104)*u,w,5*u);
+      }
+      ctx.fillStyle="rgba(46,32,20,.55)"; ctx.fillRect(x,y,26*u,h);
+    }
+    patternItems(t).forEach(function(it){
+      var cx=x+it.x*w, cy=y+it.y*h, s=it.s*w;
+      if(it.k==="spark") cSpark(ctx,cx,cy,s,it.c);
+      else cStar(ctx,cx,cy,s,it.c,it.rot);
+    });
+    var r=rng(99);
+    for(var g=0;g<320;g++){
+      ctx.fillStyle=r()<.5?"rgba(255,255,255,.06)":"rgba(0,0,0,.07)";
+      ctx.beginPath(); ctx.arc(x+r()*w,y+r()*h,2,0,7); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function studioCSS(t){
+    return "linear-gradient(180deg,"+t.studio[0]+" 0%,"+t.studio[1]+" 100%)";
+  }
+  function cStudio(ctx,x,y,w,h,t){
+    var g=ctx.createLinearGradient(0,y,0,y+h);
+    g.addColorStop(0,t.studio[0]); g.addColorStop(1,t.studio[1]);
+    ctx.fillStyle=g; ctx.fillRect(x,y,w,h);
+    // soft floor line, studio backdrop feel
+    ctx.fillStyle="rgba(0,0,0,.07)";
+    ctx.fillRect(x,y+h*.86,w,h*.14);
+  }
+
+  /* ---------- winter slots ---------- */
+  function applySlot(el,poseIdx){
+    var p=POSES[poseIdx];
+    // height is the single size basis; the slot shrink-wraps the img,
+    // whose width comes from the source aspect ratio alone
+    if(p.w!=null){ el.style.width=(p.w*100)+"%"; el.style.height="auto"; }
+    else { el.style.width="auto"; el.style.height=(p.h*100)+"%"; }
+    if(p.top!=null){ el.style.top=(p.top*100)+"%"; el.style.bottom="auto"; }
+    else { el.style.top="auto"; el.style.bottom=((p.bot||0)*100)+"%"; }
+    el.style.left="auto"; el.style.right="auto";
+    if(p.side==="R") el.style.right=(p.off*100)+"%";
+    else el.style.left=(p.off*100)+"%";
+    var img=el.querySelector("img");
+    if(!img){
+      img=document.createElement("img"); img.alt="炡"; img.decoding="async";
+      el.appendChild(img);
+    }
+    if(p.w!=null){ img.style.width="100%"; img.style.height="auto"; }
+    else { img.style.width="auto"; img.style.height="100%"; }
+    if(img.getAttribute("src")!==p.src){
+      img.src=p.src;
+      img.classList.remove("winter-in"); void img.offsetWidth; img.classList.add("winter-in");
+    }
+    el.style.setProperty("--flip", p.flip?"scaleX(-1)":"scaleX(1)");
+    // Winter is always in her original colors, never beauty-filtered;
+    // a soft shadow grounds her on the cell floor
+    img.style.filter="drop-shadow(0 7px 9px rgba(0,0,0,.30))";
+  }
+
+  /* ---------- screens ---------- */
+  function goto(name){
+    state.screen=name;
+    ["home","shoot","check","final"].forEach(function(s){
+      $("screen-"+s).classList.toggle("on", s===name);
+    });
+    window.scrollTo(0,0);
+    // the paper is overflow:hidden but still scrollable by focus /
+    // scroll-into-view; without this reset a later screen can come
+    // back shifted up with its title clipped behind the paper edge
+    var paper=document.querySelector(".paper");
+    if(paper){ paper.scrollTop=0; paper.scrollLeft=0; }
+  }
+  function stopCamera(){
+    if(state.stream){ state.stream.getTracks().forEach(function(tr){tr.stop();}); state.stream=null; }
+    $("video").srcObject=null;
+    $("stage").classList.remove("live");
+  }
+
+  /* ---------- home preview ---------- */
+  var cpGrid=$("cpGrid"), cpCells=[];
+  for(var c=0;c<4;c++){
+    var cell=document.createElement("div"); cell.className="cp-cell";
+    cpGrid.appendChild(cell); cpCells.push(cell);
+  }
+  var dotsWrap=$("themeDots");
+  THEMES.forEach(function(t,i){
+    var d=document.createElement("button");
+    d.style.background=t.card; d.setAttribute("aria-label",t.name);
+    d.addEventListener("click",function(){ setTheme(i); });
+    dotsWrap.appendChild(d);
+  });
+  var previewCoverKey=null;
+  function renderPreview(dir){
+    var t=theme();
+    ensurePoseImgs();
+    $("cardPreview").style.background=t.card;
+    if(dir){
+      var cp=$("cardPreview");
+      cp.classList.remove("swap-next","swap-prev"); void cp.offsetWidth;
+      cp.classList.add(dir>0?"swap-next":"swap-prev");
+    }
+    // cover rebuilds when the frame OR the group changes: the polaroid
+    // Winter follows the group (fm5 for A, c18 for B, c11 for C)
+    var coverKey=t.id+"|"+state.group;
+    if(previewCoverKey!==coverKey){
+      previewCoverKey=coverKey;
+      var cov=coverPose();
+      // width-fit covers anchor near the top and crop at the waist on
+      // the photo area's bottom edge; height-fit covers anchor bottom.
+      // The final canvas uses the identical rule (see compose()).
+      var covStyle=cov.width
+        ? 'width:'+(cov.width*100)+'%;height:auto;top:1.5%;bottom:auto'
+        : 'height:'+(cov.scale*100)+'%';
+      $("cpCover").innerHTML=patternSVG(t)
+      +'<div class="cp-cover-inner" style="color:'+t.ink+'">'
+      +  '<div class="polaroid"><div class="ph" id="cpPolaroid" style="background:'+studioCSS(t)+'">'
+      +    '<img src="'+POSES[cov.idx].src+'" alt="炡" style="'+covStyle+'">'
+      +  '</div></div>'
+      +  '<div class="cp-text"><div class="cp-hand">Happy Winter Day</div>'
+      +  '<div class="cp-date">2027.01.01–01.03</div></div>'
+      +'</div>';
+    }
+    $("themeName").innerHTML=t.name+"<small>"+t.en+" · "+(state.theme+1)+" / "+THEMES.length+"</small>";
+    Array.prototype.forEach.call(dotsWrap.children,function(d,j){
+      d.style.transform=j===state.theme?"scale(1.3)":"scale(1)";
+      d.style.outline=j===state.theme?"2px solid #c1272d":"none";
+      d.style.outlineOffset="2px";
+    });
+    var pure=state.mode==="pure";
+    // A pure = original-background plate (hides the cutout slot);
+    // B/C pure = duo cutout slot over a solid studio color
+    var purePlate=pure&&state.group==="A";
+    var pureSolid=pure&&state.group!=="A";
+    if(purePlate) ensurePure(state.group);
+    groupPoses().forEach(function(poseIdx,i){
+      var cellEl=cpCells[i];
+      // A pure cell 1: fm1 cutout (arm whole) over the cream backdrop,
+      // same slot as duo; cells 2–4 keep their original plates
+      var cellPlate=purePlate&&i>0;
+      cellEl.style.background=pureSolid?(state.group==="C"?PURE_C_BG:PURE_B_BG)[i]
+        :(purePlate&&i===0)
+          ?"linear-gradient(100deg,"+PURE_A_FM1_BG[0]+" 0%,"+PURE_A_FM1_BG[1]+" 55%,"+PURE_A_FM1_BG[2]+" 100%)"
+          :studioCSS(t);
+      cellEl.classList.toggle("pure",cellPlate);
+      if(!cellEl.querySelector(".winter-slot")){
+        var ws=document.createElement("div"); ws.className="winter-slot"; cellEl.appendChild(ws);
+      }
+      if(!cellEl.querySelector("img.pure-img")){
+        var pi=document.createElement("img"); pi.className="pure-img"; pi.alt="炡"; pi.decoding="async";
+        cellEl.appendChild(pi);
+      }
+      if(cellPlate){
+        var pimg=cellEl.querySelector("img.pure-img");
+        if(pimg.getAttribute("src")!==PURE[state.group][i]) pimg.src=PURE[state.group][i];
+      }
+      applySlot(cellEl.querySelector(".winter-slot"),poseIdx);
+    });
+    cpCells.forEach(function(cellEl,i){ cellEl.style.display=i<shotCount()?"":"none"; });
+    document.querySelectorAll(".group-pill").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-group")===state.group);
+    });
+    document.querySelectorAll(".mode-pill").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-mode")===state.mode);
+    });
+    $("homeSub").textContent=pure?"only 민정":"來跟炡合照吧";
+    $("homeLead").textContent=pure
+      ?"不用合照——選好框和組別，按開始直接做一張只有炡的卡。"
+      :"選好框和炡的姿勢，按開始就會自動倒數連拍四格。";
+    $("menuCells").textContent="✦ 跟炡合照四格";
+    if(!state.starting) $("startBtn").textContent=pure?"開始":"開始合照";
+    $("uploadLabel").style.display=pure?"none":"";
+  }
+  function setTheme(i){
+    var dir=i>state.theme?1:-1;
+    state.theme=(i+THEMES.length)%THEMES.length;
+    renderPreview(dir);
+    renderThumbs();
+  }
+  $("prevTheme").addEventListener("click",function(){ setTheme(state.theme-1); });
+  $("nextTheme").addEventListener("click",function(){ setTheme(state.theme+1); });
+  var touchX=null;
+  $("cardPreview").addEventListener("touchstart",function(e){ touchX=e.changedTouches[0].clientX; },{passive:true});
+  $("cardPreview").addEventListener("touchend",function(e){
+    if(touchX===null) return;
+    var dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>42) setTheme(state.theme+(dx<0?1:-1));
+    touchX=null;
+  },{passive:true});
+  document.querySelectorAll(".group-pill").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(state.group===b.getAttribute("data-group")) return;
+      state.group=b.getAttribute("data-group"); renderPreview(1);
+    });
+  });
+  document.querySelectorAll(".mode-pill").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(state.mode===b.getAttribute("data-mode")) return;
+      state.mode=b.getAttribute("data-mode"); renderPreview(1);
+    });
+  });
+
+  /* ---------- shoot stage ---------- */
+  var thumbsWrap=$("thumbs"), thumbEls=[];
+  for(var ti=0;ti<4;ti++){
+    var th=document.createElement("div"); th.className="thumb";
+    th.innerHTML='<img class="shot" alt=""><span class="num">'+(ti+1)+'</span><div class="winter-slot"></div>';
+    thumbsWrap.appendChild(th); thumbEls.push(th);
+  }
+  function renderThumbs(){
+    var t=theme();
+    thumbEls.forEach(function(el,i){ el.style.display=i<shotCount()?"":"none"; });
+    groupPoses().forEach(function(poseIdx,i){
+      var el=thumbEls[i], shot=el.querySelector("img.shot");
+      el.style.background=studioCSS(t);
+      if(state.photos[i]&&state.photos[i].src){
+        if(shot.getAttribute("src")!==state.photos[i].src){
+          shot.src=state.photos[i].src;
+          shot.classList.remove("pop"); void shot.offsetWidth; shot.classList.add("pop");
+        }
+        shot.style.display="block";
+        shot.style.filter="none"; // thumbnails stay sharp, like the final
+      } else { shot.style.display="none"; shot.removeAttribute("src"); }
+      applySlot(el.querySelector(".winter-slot"),poseIdx);
+      el.classList.toggle("sel", i===state.current);
+    });
+  }
+  function updateStage(){
+    var poseIdx=groupPoses()[state.current], p=POSES[poseIdx];
+    applySlot($("stageWinter"),poseIdx);
+    $("shotBadge").textContent="第 "+(state.current+1)+" / "+shotCount()+" 格";
+    $("shotCounter").textContent=(state.current+1)+" / "+shotCount();
+    $("shootTitle").innerHTML="第 "+(state.current+1)+" 格 <span class=\"hand\">"+p.name+"</span>";
+    renderThumbs();
+  }
+  function sleep(ms,token){
+    return new Promise(function(res){ setTimeout(function(){ res(token===state.seq); },ms); });
+  }
+  function capture(){
+    var video=$("video");
+    var cv=document.createElement("canvas");
+    cv.width=1164; cv.height=990; // cell ratio 582:495, every group
+    var ctx=cv.getContext("2d");
+    var vw=video.videoWidth||1164, vh=video.videoHeight||990;
+    var scale=Math.max(cv.width/vw,cv.height/vh);
+    var dw=vw*scale, dh=vh*scale;
+    ctx.save(); ctx.translate(cv.width,0); ctx.scale(-1,1);
+    ctx.drawImage(video,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh);
+    ctx.restore();
+    var flash=$("flash"); flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
+    var photo={img:cv,src:null};
+    state.photos[state.current]=photo;
+    cv.toBlob(function(blob){
+      if(!blob) return;
+      photo.src=URL.createObjectURL(blob);
+      renderThumbs();
+    },"image/jpeg",.92);
+  }
+  function runSequence(){
+    // viewfinder is live with Winter already beside you; the big red
+    // Start in the middle begins the countdown the moment it is pressed
+    ++state.seq;
+    resetPhotos();
+    state.current=0;
+    updateStage();
+    $("countdown").classList.remove("on");
+    $("redStart").classList.remove("hide");
+  }
+  $("redStart").addEventListener("click",function(){
+    if(state.screen!=="shoot") return;
+    $("redStart").classList.add("hide");
+    var token=++state.seq;
+    sleep(300,token).then(function(ok){
+      if(!ok) return;
+      return shootShot(0,token);
+    });
+  });
+  function shootShot(i,token){
+    if(token!==state.seq) return Promise.resolve();
+    if(state.current!==i){ state.current=i; updateStage(); }
+    var cd=$("countdown"), num=$("countNum"), n=5;
+    cd.classList.add("on");
+    function tick(){
+      if(token!==state.seq){ cd.classList.remove("on"); return Promise.resolve(); }
+      if(n===0){
+        cd.classList.remove("on");
+        capture();
+        if(i<shotCount()-1){
+          // next pose slides in right away; guest repositions during the pause
+          state.current=i+1; updateStage();
+          return sleep(800,token).then(function(ok){
+            if(!ok) return;
+            return shootShot(i+1,token);
+          });
+        }
+        updateStage();
+        return sleep(550,token).then(function(ok){
+          if(!ok) return;
+          finishShoot();
+        });
+      }
+      num.textContent=n;
+      num.classList.remove("tick"); void num.offsetWidth; num.classList.add("tick");
+      n--;
+      return sleep(1000,token).then(tick);
+    }
+    return tick();
+  }
+  function finishShoot(){
+    stopCamera();
+    develop();
+  }
+  /* ---------- start / upload ---------- */
+  function showCameraAlert(){
+    var a=$("cameraAlert");
+    a.innerHTML="相機沒有開啟，沒關係——先允許瀏覽器使用相機再按一次開始，"
+      +"或直接上傳照片，一樣可以跟炡合照。"
+      +'<br><label class="btn file-btn" tabindex="0">上傳照片<input type="file" id="uploadPhotos2" accept="image/*" multiple></label>';
+    a.classList.add("on");
+    $("uploadPhotos2").addEventListener("change",handleUpload);
+  }
+  function startPure(){
+    // no camera: the four originals fill the cells as they are
+    stopCamera();
+    resetPhotos();
+    develop();
+  }
+  function startFlow(){
+    if(state.mode==="pure"){ startPure(); return; }
+    if(state.starting) return;
+    $("cameraAlert").classList.remove("on");
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ showCameraAlert(); return; }
+    state.starting=true;
+    $("startBtn").textContent="開啟相機中…";
+    navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:1088}},audio:false})
+      .then(function(stream){
+        state.starting=false; $("startBtn").textContent="開始合照";
+        state.stream=stream;
+        var video=$("video"); video.srcObject=stream;
+        goto("shoot");
+        var started=false;
+        var begin=function(){
+          if(started) return; started=true;
+          video.removeEventListener("playing",begin);
+          $("stage").classList.add("live");
+          runSequence();
+        };
+        if(video.readyState>=2) begin();
+        else{
+          video.addEventListener("playing",begin,{once:true});
+          setTimeout(begin,1200); // never leave the guest waiting on a black stage
+        }
+      })
+      .catch(function(){
+        state.starting=false; $("startBtn").textContent="開始合照";
+        showCameraAlert();
+      });
+  }
+  $("startBtn").addEventListener("click",startFlow);
+  document.addEventListener("keydown",function(e){
+    if(e.code==="Space"&&state.screen==="home"&&!/BUTTON|INPUT|LABEL/.test(document.activeElement.tagName)){
+      e.preventDefault(); startFlow();
+    }
+  });
+  function handleUpload(e){
+    var files=Array.prototype.slice.call(e.target.files).slice(0,shotCount());
+    e.target.value="";
+    if(!files.length) return;
+    resetPhotos();
+    var pending=files.length;
+    files.forEach(function(f,i){
+      var url=URL.createObjectURL(f), img=new Image();
+      img.onload=function(){
+        state.photos[i]={img:img,src:url};
+        if(--pending===0) develop();
+      };
+      img.onerror=function(){ if(--pending===0) develop(); };
+      img.src=url;
+    });
+  }
+  $("uploadPhotos").addEventListener("change",handleUpload);
+
+  function drawCoverInto(ctx,img,x,y,w,h){
+    var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
+    var s=Math.max(w/iw,h/ih);
+    var dw=iw*s, dh=ih*s;
+    ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+  }
+  // The guest photo goes in exactly as shot — no beauty filter, no
+  // smoothing, no blemish pass. High-quality downscaling only, so the
+  // 1164x990 capture stays crisp in its ~583x496 cell.
+  function drawGuestPhoto(ctx,img,x,y,w,h){
+    ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
+    drawCoverInto(ctx,img,x,y,w,h);
+    ctx.restore();
+  }
+
+  // draw a cutout with a soft grounding shadow; Winter is never retouched
+  function drawCutout(ctx,img,dx,dy,dw,dh,flip){
+    ctx.save();
+    ctx.shadowColor="rgba(0,0,0,.30)"; ctx.shadowBlur=16;
+    ctx.shadowOffsetX=0; ctx.shadowOffsetY=8;
+    if(flip){
+      ctx.translate(dx+dw,dy); ctx.scale(-1,1);
+      ctx.drawImage(img,0,0,dw,dh);
+    } else {
+      ctx.drawImage(img,dx,dy,dw,dh);
+    }
+    ctx.restore();
+  }
+  function drawWinterCanvas(ctx,poseIdx,x,y,w,h){
+    var p=POSES[poseIdx], img=poseImgs[poseIdx];
+    if(!img.naturalWidth) return;
+    // height is the single size basis (same rule as the preview /
+    // viewfinder slots); width is derived from the source aspect
+    // ratio, so the drawn cutout is never stretched
+    var dw,dh;
+    if(p.w!=null){ dw=w*p.w; dh=dw*img.naturalHeight/img.naturalWidth; }
+    else { dh=h*p.h; dw=dh*img.naturalWidth/img.naturalHeight; }
+    var dx=p.side==="R" ? x+w-dw-p.off*w : x+p.off*w;
+    var dy=p.top!=null ? y+p.top*h : y+h-dh-(p.bot||0)*h;
+    ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+    drawCutout(ctx,img,dx,dy,dw,dh,p.flip); // original colors, no beauty
+    ctx.restore();
+  }
+
+  /* ---------- final: compose the photo-paper card ---------- */
+  // Corner date stamp = the day the photo was taken (device local date),
+  // e.g. 2027.01.01 / 01.02 / 01.03 across the event. The cover keeps the
+  // fixed event range. Check and final share this one composed image.
+  function todayStamp(){
+    var d=new Date();
+    var mm=("0"+(d.getMonth()+1)).slice(-2), dd=("0"+d.getDate()).slice(-2);
+    return d.getFullYear()+"."+mm+"."+dd;
+  }
+  function compose(){
+    var t=theme();
+    var cv=$("finalCanvas"), ctx=cv.getContext("2d");
+    var n=shotCount(), rows=n/2;
+    cv.width=1800; cv.height=1050;
+    var W=cv.width, H=cv.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=t.card; ctx.fillRect(0,0,W,H);
+
+    /* cover: left column (32%), same card for A/B/C */
+    var coverW=Math.round(W*.32), coverH=H;
+    drawPatternCanvas(ctx,t,0,0,coverW,coverH);
+
+    // polaroid of Winter, following the group (fm5 A, c18 B, c11 C)
+    var polW=380, polH=470;
+    var polX=coverW/2, polY=360;
+    ctx.save();
+    ctx.translate(polX,polY); ctx.rotate(-.035);
+    ctx.shadowColor="rgba(0,0,0,.4)"; ctx.shadowOffsetX=8; ctx.shadowOffsetY=10;
+    ctx.fillStyle="#ffffff"; ctx.fillRect(-polW/2,-polH/2,polW,polH);
+    ctx.shadowColor="transparent";
+    var phX=-polW/2+22, phY=-polH/2+22, phW=polW-44, phH=polH-110;
+    ctx.save(); ctx.beginPath(); ctx.rect(phX,phY,phW,phH); ctx.clip();
+    cStudio(ctx,phX,phY,phW,phH,t);
+    var cov=coverPose(), p4=poseImgs[cov.idx]; // cover polaroid Winter
+    if(p4.naturalWidth){
+      var dw4, dh4, dy4;
+      if(cov.width){
+        // width fit, centered, anchored near the top: both shoulders
+        // whole, bottom edge crops at the waist (matches the preview)
+        dw4=phW*cov.width; dh4=dw4*p4.naturalHeight/p4.naturalWidth;
+        dy4=phY+phH*.015;
+      } else {
+        // height fit only; width derived from the source aspect ratio
+        dh4=phH*cov.scale; dw4=dh4*p4.naturalWidth/p4.naturalHeight;
+        dy4=phY+phH-dh4;
+      }
+      drawCutout(ctx,p4,-dw4/2,dy4,dw4,dh4,false); // cover polaroid: original colors too
+    }
+    ctx.restore();
+    ctx.restore();
+
+    ctx.save(); ctx.textAlign="center"; ctx.fillStyle=t.ink;
+    ctx.textBaseline="middle";
+    var titleX=coverW/2, titleY=688, dateY=752;
+    var titleSize=76;
+    ctx.font="700 "+titleSize+"px Caveat, cursive";
+    var titleW=ctx.measureText("Happy Winter Day").width;
+    var titleMaxW=coverW-64;
+    if(titleW>titleMaxW){
+      titleSize=Math.floor(titleSize*titleMaxW/titleW);
+      ctx.font="700 "+titleSize+"px Caveat, cursive";
+      titleW=ctx.measureText("Happy Winter Day").width;
+    }
+    ctx.fillText("Happy Winter Day",titleX,titleY);
+    ctx.font="700 30px 'Noto Sans TC', sans-serif";
+    try{ ctx.letterSpacing="9px"; }catch(e){}
+    ctx.fillText("2027.01.01–01.03",titleX,dateY);
+    try{ ctx.letterSpacing="0px"; }catch(e){}
+    cSpark(ctx,titleX-titleW/2-34,titleY,14,t.id==="desert"?"#a0542c":"#e8b34b");
+    cSpark(ctx,titleX+titleW/2+34,titleY,14,t.id==="desert"?"#a0542c":"#e8b34b");
+    ctx.restore();
+
+    /* photo grid — 2x2 right of the cover, every group */
+    var gx=coverW+22, gy=22;
+    var gw=W-gx-22, gh=H-gy-22, gap=14;
+    var cw=(gw-gap)/2, ch=(gh-gap*(rows-1))/rows;
+    groupPoses().forEach(function(poseIdx,i){
+      var x=gx+(i%2)*(cw+gap), y=gy+Math.floor(i/2)*(ch+gap);
+      ctx.save(); ctx.beginPath(); ctx.rect(x,y,cw,ch); ctx.clip();
+      if(state.mode==="pure"&&state.group==="A"&&i===0){
+        // cream studio backdrop sampled from the original plate; the
+        // fm1 cutout (arm whole) is drawn over it below, duo slot
+        var cg=ctx.createLinearGradient(x,y,x+cw,y+ch*.3);
+        cg.addColorStop(0,PURE_A_FM1_BG[0]);
+        cg.addColorStop(.55,PURE_A_FM1_BG[1]);
+        cg.addColorStop(1,PURE_A_FM1_BG[2]);
+        ctx.fillStyle=cg; ctx.fillRect(x,y,cw,ch);
+      } else if(state.mode==="pure"&&state.group==="A"){
+        var pimg=ensurePure(state.group)[i];
+        if(pimg&&pimg.naturalWidth) drawCoverInto(ctx,pimg,x,y,cw,ch); // original photo, original colors
+        else cStudio(ctx,x,y,cw,ch,t);
+      } else if(state.mode==="pure"){
+        // B/C pure: clean solid studio color, no original background
+        ctx.fillStyle=(state.group==="C"?PURE_C_BG:PURE_B_BG)[i]; ctx.fillRect(x,y,cw,ch);
+      } else if(state.photos[i]&&(state.photos[i].img.naturalWidth||state.photos[i].img.width)){
+        drawGuestPhoto(ctx,state.photos[i].img,x,y,cw,ch);
+      } else {
+        cStudio(ctx,x,y,cw,ch,t);
+      }
+      ctx.restore();
+      // duo always draws the cutout; B/C pure draws the same cutout at
+      // the same size/place over its solid color; A pure cell 1 does
+      // the same over cream (its plate had the arm cut off), while
+      // A pure cells 2–4 plates already contain her
+      if(state.mode!=="pure"||state.group!=="A"||i===0) drawWinterCanvas(ctx,poseIdx,x,y,cw,ch);
+      ctx.strokeStyle="#141414"; ctx.lineWidth=4;
+      ctx.strokeRect(x+2,y+2,cw-4,ch-4);
+      if(i===n-1){
+        ctx.save(); ctx.textAlign="right"; ctx.textBaseline="bottom";
+        ctx.font="700 26px 'Noto Sans TC', sans-serif";
+        // B/C pure's last cell is pale sand, so its stamp goes dark;
+        // every other cell keeps the white stamp
+        var stampDark=state.mode==="pure"&&state.group!=="A";
+        ctx.shadowColor=stampDark?"rgba(255,255,255,.5)":"rgba(0,0,0,.55)";
+        ctx.shadowOffsetX=2; ctx.shadowOffsetY=2;
+        ctx.fillStyle=stampDark?"rgba(58,38,24,.88)":"rgba(255,255,255,.92)";
+        ctx.fillText(todayStamp()+" ✦",x+cw-18,y+ch-14);
+        ctx.restore();
+      }
+    });
+
+    // thin black frame around the whole sheet
+    ctx.strokeStyle="#141414"; ctx.lineWidth=6;
+    ctx.strokeRect(3,3,W-6,H-6);
+
+    // Encode once, asynchronously, and point the download anchor (and the
+    // open-in-new-tab fallback) straight at the blob, so a tap is a native
+    // download instead of a scripted click some in-app browsers block.
+    if(state.finalBlobUrl) URL.revokeObjectURL(state.finalBlobUrl);
+    state.finalBlob=null; state.finalBlobUrl=null;
+    return new Promise(function(res){
+      cv.toBlob(function(blob){
+        if(blob){
+          state.finalBlob=blob;
+          state.finalBlobUrl=URL.createObjectURL(blob);
+          $("finalImg").src=state.finalBlobUrl;
+          $("checkImg").src=state.finalBlobUrl;
+          $("downloadBtn").href=state.finalBlobUrl;
+          $("openImgLink").href=state.finalBlobUrl;
+        } else {
+          var dataUrl=cv.toDataURL("image/png");
+          $("finalImg").src=dataUrl;
+          $("checkImg").src=dataUrl;
+          $("downloadBtn").href=dataUrl;
+          $("openImgLink").href=dataUrl;
+        }
+        res();
+      },"image/png");
+    });
+  }
+  function posesReady(){
+    var photoImgs=state.photos.filter(Boolean).map(function(p){ return p.img; });
+    var extra=state.mode==="pure"?ensurePure(state.group).filter(Boolean):[];
+    ensurePoseImgs();
+    var groupImgs=groupPoses().concat([coverPose().idx]).map(function(idx){ return poseImgs[idx]; });
+    return Promise.all(groupImgs.concat(photoImgs,extra).map(function(img){
+      if(img.tagName==="CANVAS") return Promise.resolve();
+      if(img.complete&&img.naturalWidth) return Promise.resolve();
+      return new Promise(function(res){ img.onload=res; img.onerror=res; });
+    }));
+  }
+  function develop(){
+    var token=++state.seq;
+    var pure=state.mode==="pure";
+    $("checkTitle").innerHTML=pure?'這張 <span class="hand">喜歡嗎？</span>'
+                                  :'這張合照 <span class="hand">喜歡嗎？</span>';
+    $("checkRetakeBtn").textContent=pure?"換一款":"重拍";
+    $("retakeBtn").textContent=pure?"再做一張":"再拍一次";
+    $("checkImg").alt=pure?"炡的四格照片預覽":"跟炡的四格合照預覽";
+    $("finalImg").alt=pure?"炡的四格照片成品":"跟炡的四格合照成品";
+    goto("check");
+    $("checkDeveloping").style.visibility="visible";
+    $("continueBtn").disabled=true;
+    var fonts=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+    Promise.all([fonts,posesReady()]).then(function(){
+      if(token!==state.seq) return;
+      return compose();
+    }).then(function(){
+      if(token!==state.seq) return;
+      $("checkDeveloping").style.visibility="hidden";
+      $("continueBtn").disabled=false;
+    });
+  }
+  /* ---------- QR scan download ---------- */
+  // A JPEG (quality .92) of the finished card is POSTed to this site's
+  // own Netlify function — the PNG can exceed the 6MB upload limit, so
+  // only the QR copy is JPEG; the download button stays PNG. The
+  // function stores it briefly and returns {url}; the QR itself is drawn
+  // locally with the embedded generator, so it needs no external
+  // service. The upload starts while the card is still "printing", so
+  // the QR is usually ready the moment the photo slides out. Any
+  // failure (offline, function down, bad reply) simply keeps the QR
+  // box hidden — the download button is never blocked.
+  function drawQR(url){
+    var qr=qrcode(0,"M");
+    qr.addData(url);
+    qr.make();
+    var n=qr.getModuleCount(), quiet=4, scale=8;
+    var cv=$("qrCanvas"), size=(n+quiet*2)*scale;
+    cv.width=size; cv.height=size;
+    var ctx=cv.getContext("2d");
+    ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,size,size);
+    ctx.fillStyle="#141414";
+    for(var r=0;r<n;r++) for(var c=0;c<n;c++)
+      if(qr.isDark(r,c)) ctx.fillRect((c+quiet)*scale,(r+quiet)*scale,scale,scale);
+  }
+  function hideQR(){ $("qrBox").classList.remove("on"); }
+  function uploadForQR(token){
+    hideQR();
+    var send=function(blob){
+      if(!blob||token!==state.seq) return;
+      var opts={method:"POST",headers:{"Content-Type":"image/jpeg"},body:blob};
+      if(window.AbortController){
+        var ctl=new AbortController(); opts.signal=ctl.signal;
+        setTimeout(function(){ ctl.abort(); },20000);
+      }
+      fetch("/.netlify/functions/photo",opts)
+        .then(function(res){ if(!res.ok) throw new Error("upload "+res.status); return res.json(); })
+        .then(function(data){
+          if(token!==state.seq) return; // guest already moved on
+          if(!data||typeof data.url!=="string"||!/^https?:\/\//.test(data.url)) return;
+          drawQR(data.url);
+          $("qrBox").classList.add("on");
+        })
+        .catch(function(){ if(token===state.seq) hideQR(); });
+    };
+    // Always re-encode from the canvas as JPEG — state.finalBlob is the
+    // PNG kept for the download button and can be too large to upload.
+    $("finalCanvas").toBlob(send,"image/jpeg",.92);
+  }
+  function startPrinting(){
+    var token=++state.seq;
+    goto("final");
+    uploadForQR(token);
+    var fin=$("screen-final");
+    fin.classList.remove("revealed");
+    $("finalTitle").innerHTML='Printing\u2026 <span class="hand">just a moment</span>';
+    $("developing").style.visibility="visible";
+    $("developing").textContent="Printing\u2026 \u2726";
+    var prog=$("printProgress"), fill=$("printFill"), pct=$("printPct");
+    prog.classList.add("on"); fill.style.width="0%"; pct.textContent="0%";
+    var t0=performance.now(), DUR=1800;
+    (function step(now){
+      if(token!==state.seq) return;
+      var k=Math.min(1,(now-t0)/DUR);
+      var eased=1-Math.pow(1-k,2);
+      fill.style.width=(eased*100).toFixed(1)+"%";
+      pct.textContent=Math.round(eased*100)+"%";
+      if(k<1){ requestAnimationFrame(step); return; }
+      prog.classList.remove("on");
+      $("finalTitle").innerHTML='Your photo is ready <span class="hand">with Winter!</span>';
+      $("developing").textContent="完成 \u2726";
+      fin.classList.add("revealed"); // card slides out of the printer slot
+      setTimeout(function(){
+        if(token===state.seq) $("developing").style.visibility="hidden";
+      },1100);
+      resetFinalTimer();
+    })(t0);
+  }
+  $("continueBtn").addEventListener("click",startPrinting);
+  function backHomeKeepMode(){
+    clearInterval(state.finalTimer);
+    state.seq++; stopCamera(); hideQR();
+    resetPhotos(); state.current=0;
+    $("screen-final").classList.remove("revealed");
+    goto("home"); renderPreview();
+  }
+  $("checkRetakeBtn").addEventListener("click",function(){
+    if(state.mode==="pure"){ backHomeKeepMode(); return; }
+    clearInterval(state.finalTimer);
+    startFlow();
+  });
+
+  /* final actions + auto-return for next guest */
+  function resetFinalTimer(){
+    clearInterval(state.finalTimer);
+    state.finalLeft=90;
+    updateAutoNote();
+    state.finalTimer=setInterval(function(){
+      state.finalLeft--;
+      if(state.finalLeft<=0){ nextGuest(); return; }
+      updateAutoNote();
+    },1000);
+  }
+  function updateAutoNote(){
+    $("autoNote").textContent=state.finalLeft+" 秒後自動回到開始，換下一位";
+  }
+  function nextGuest(){
+    clearInterval(state.finalTimer);
+    state.seq++; stopCamera(); hideQR();
+    resetPhotos(); state.current=0;
+    state.mode="duo"; // next guest starts from 合照 again
+    $("screen-final").classList.remove("revealed");
+    goto("home"); renderPreview();
+  }
+  $("nextGuestBtn").addEventListener("click",nextGuest);
+  $("retakeBtn").addEventListener("click",function(){
+    if(state.mode==="pure"){ backHomeKeepMode(); return; }
+    clearInterval(state.finalTimer);
+    startFlow();
+  });
+  // The download control is a plain anchor whose href compose() sets to the
+  // finished PNG blob; the click handler only keeps the screen awake longer.
+  $("downloadBtn").addEventListener("click",function(){ resetFinalTimer(); });
+  $("openImgLink").addEventListener("click",function(){ resetFinalTimer(); });
+  if(navigator.share&&navigator.canShare){
+    $("shareBtn").style.display="inline-flex";
+    $("shareBtn").addEventListener("click",function(){
+      resetFinalTimer();
+      var shareBlob=function(blob){
+        if(!blob) return;
+        var file=new File([blob],"winter-photobooth.png",{type:"image/png"});
+        if(navigator.canShare({files:[file]})){
+          navigator.share({files:[file],title:"Happy Winter Day",
+            text:"I took a photo with Winter! \u2726 2027.01.01\u201301.03"}).catch(function(){});
+        }
+      };
+      if(state.finalBlob) shareBlob(state.finalBlob);
+      else $("finalCanvas").toBlob(shareBlob,"image/png");
+    });
+  }
+  $("fsBtn").addEventListener("click",function(){
+    if(document.fullscreenElement) document.exitFullscreen().catch(function(){});
+    else if(document.documentElement.requestFullscreen)
+      document.documentElement.requestFullscreen().catch(function(){});
+  });
+
+  /* taskbar clock */
+  function tickClock(){
+    var d=new Date();
+    var hh=d.getHours(), mm=("0"+d.getMinutes()).slice(-2);
+    $("clock").textContent=(hh<12?"上午 ":"下午 ")+((hh%12)||12)+":"+mm;
+  }
+  tickClock(); setInterval(tickClock,20000);
+
+  /* init */
+  renderPreview();
+  renderThumbs();
+})();
+</script>
+</body>
+</html>
