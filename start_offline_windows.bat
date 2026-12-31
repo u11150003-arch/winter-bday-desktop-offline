@@ -1,34 +1,28 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0"
 set PORT=8787
-
 echo ==========================================
-echo   WINTER Bday Desktop 離線伺服器啟動中...
-echo   網址: http://127.0.0.1:%PORT%/
-echo   (展覽期間請保持此視窗開啟，結束後再關閉)
+echo   WINTER Bday Desktop Offline Server
+echo   Starting local server on port %PORT%...
+echo   Keep this window open while browsing.
 echo ==========================================
 
-start "" cmd /c "timeout /t 2 /nobreak >nul && start http://127.0.0.1:%PORT%/"
-
-where py >nul 2>&1
+py -3 -c "import sys" >nul 2>&1
 if %errorlevel%==0 (
+  start "" cmd /c "timeout /t 2 /nobreak >nul && start http://127.0.0.1:%PORT%/"
   py -3 offline_server.py
-  goto :eof
+  goto :end
 )
 
-where python3 >nul 2>&1
+python -c "import sys; assert sys.version_info[0]>=3" >nul 2>&1
 if %errorlevel%==0 (
-  python3 offline_server.py
-  goto :eof
-)
-
-where python >nul 2>&1
-if %errorlevel%==0 (
+  start "" cmd /c "timeout /t 2 /nobreak >nul && start http://127.0.0.1:%PORT%/"
   python offline_server.py
-  goto :eof
+  goto :end
 )
 
-echo 找不到 Python，改為直接用瀏覽器開啟 index.html（注意：離線 QR Code 下載需要 Python 3）
-start "" "%~dp0index.html"
+echo Python 3 not found. Using built-in Windows PowerShell server...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0offline_server.ps1" -Port %PORT%
+
+:end
 pause

@@ -581,6 +581,7 @@
   </style>
 
   <script src="../../vendor/three.min.js"></script>
+  <script src="./covers_inline.js"></script>
 </head>
 <body>
 
@@ -2434,7 +2435,11 @@ Audre 說，她看見你在午夜十二點後仍在外頭
       if (!url) return '';
       url = url.trim();
       if (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('data:')) {
-        return BASE_REPO_URL + url.replace(/^\.\//, '');
+        const relPath = BASE_REPO_URL + url.replace(/^\.\//, '');
+        if (window.location.protocol === 'file:' && window.__PLAYLIST_INLINE_COVERS__ && window.__PLAYLIST_INLINE_COVERS__[relPath]) {
+          return window.__PLAYLIST_INLINE_COVERS__[relPath];
+        }
+        return relPath;
       }
       const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || 
                          url.match(/id=([a-zA-Z0-9_-]+)/) || 
